@@ -13,8 +13,7 @@
 <link rel="stylesheet" href="engine/tokens.css">
 <style>
 /* Calendrier de l'avent : 24 portes mélangées (ordre fixe), chacune cache une capsule.
-   Même langage visuel qu'avant : fond nuit + particules, cartes voilées, chiffres en contour or.
-   ?debug : portes toutes ouvrables, rien n'est mémorisé. */
+   Même langage visuel qu'avant : fond nuit + particules, cartes voilées, chiffres en contour or. */
 html, body { background: var(--ink); color: var(--paper); overflow-x: clip; max-width: 100%; }
 body { margin: 0; font-family: var(--body); font-size: 16px; -webkit-font-smoothing: antialiased; }
 #field {
@@ -48,14 +47,6 @@ header.hero h1 span { color: var(--accent-hi); }
 .status { border-top: 1px solid var(--line); padding-top: 24px; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; min-height: 20px; }
 .status p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
 .status p b { color: var(--accent-hi); font-weight: 600; }
-.debug { display: none; gap: 8px; align-items: center; }
-.debug.on { display: flex; }
-.debug em { font-style: normal; font: 600 11px/1 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--ink); background: var(--accent); padding: 6px 8px; border-radius: 2px; }
-.debug button {
-  font: 500 12px/1 var(--body); letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
-  background: transparent; border: 1px solid var(--line); border-radius: 2px; padding: 10px 14px; cursor: pointer;
-}
-.debug button:hover { color: var(--paper); border-color: var(--muted); }
 
 /* ---------- Portes ---------- */
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 20px; }
@@ -123,7 +114,7 @@ a.inside:hover .arrow { transform: translateX(4px); }
 }
 .door.locked .panel .num { --ol: rgba(223, 33, 71, .4); }
 @keyframes pulse { 50% { box-shadow: 0 0 0 1px rgba(223, 33, 71, .25), 0 0 26px rgba(223, 33, 71, .22); } }
-.panel:focus-visible, a.inside:focus-visible, footer a:focus-visible, .debug button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.panel:focus-visible, a.inside:focus-visible, footer a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 /* Porte ouverte : la carte a disparu, la capsule est visible */
 .door.open .panel { opacity: 0; visibility: hidden; pointer-events: none; animation: none; box-shadow: none; }
@@ -197,7 +188,6 @@ header.hero h1 span { cursor: default; user-select: none; }
   </header>
   <div class="status">
     <p id="msg" aria-live="polite"></p>
-    <div class="debug" id="debug"><em></em><button type="button" id="openAll"></button><button type="button" id="closeAll"></button></div>
   </div>
   <main class="grid" id="grid"></main>
   <footer>
@@ -210,7 +200,6 @@ header.hero h1 span { cursor: default; user-select: none; }
 <script>
 (function () {
   const DOORS = 24;
-  const DEBUG = new URLSearchParams(location.search).has("debug");
   const list = (window.CAPSULES || []).slice();
   const byNum = new Map(list.map(c => [c.numero, c]));
   const ms = document.currentScript && document.currentScript.previousElementSibling;   // le bloc qui porte le manifeste
@@ -223,34 +212,27 @@ header.hero h1 span { cursor: default; user-select: none; }
   const grid = document.getElementById("grid"), msg = document.getElementById("msg");
 
   // Date du jour : une porte n'est ouvrable qu'en décembre, à partir de son jour.
-  // Pour tester en conditions réelles avant décembre : ?mois=11 décale le calendrier sur novembre
-  // (les portes s'ouvrent jour par jour selon la vraie date). Sans paramètre : décembre.
   const now = new Date();
-  const mParam = parseInt(new URLSearchParams(location.search).get("mois"), 10);
-  const M = mParam >= 1 && mParam <= 12 ? mParam - 1 : 11;           // index du mois (11 = décembre)
-  const TEST = M !== 11;
+  const M = 11;   // index du mois (décembre)
   const mois = () => T("index.months")[M], moisAbr = () => T("index.monthsAbbr")[M];
-  const KEY = "capsules-avent-" + now.getFullYear() + (TEST ? "-test-" + (M + 1) : "");   // mémoire séparée : ne pollue pas décembre
-  const isOpenable = n => DEBUG || (now.getMonth() === M && n <= now.getDate());
+  const KEY = "capsules-avent-" + now.getFullYear();
+  const isOpenable = n => now.getMonth() === M && n <= now.getDate();
   const q = sel => document.querySelector(sel);
   // Textes fixes de la page (re-appliqués à chaque changement de langue).
   function applyStatic() {
     document.title = T("doc.title");
-    q(".hero .kicker").textContent = T(TEST ? "index.kickerTest" : "index.kicker", { mois: mois() });
+    q(".hero .kicker").textContent = T("index.kicker", { mois: mois() });
     q(".hero .lead").textContent = T("index.lead", { mois: mois() });
     q("header.hero h1").innerHTML = T("index.h1");
-    q("#debug em").textContent = T("index.debug");
-    q("#openAll").textContent = T("index.openAll");
-    q("#closeAll").textContent = T("index.closeAll");
     q("#foot").textContent = T("index.footer");
   }
   applyStatic();
   I18N.switcher(document.getElementById("lang-slot"));
 
-  // Mémoire des portes ouvertes (ignorée en debug : tout est refermé à chaque rafraîchissement).
+  // Mémoire des portes ouvertes.
   let opened = new Set();
-  if (!DEBUG) { try { opened = new Set(JSON.parse(localStorage.getItem(KEY) || "[]")); } catch (e) {} }
-  const save = () => { if (!DEBUG) { try { localStorage.setItem(KEY, JSON.stringify([...opened])); } catch (e) {} } };
+  try { opened = new Set(JSON.parse(localStorage.getItem(KEY) || "[]")); } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify([...opened])); } catch (e) {} };
 
   // Ordre mélangé mais stable (graine fixe) : chaque visiteur voit le même calendrier.
   function mulberry(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
@@ -259,7 +241,7 @@ header.hero h1 span { cursor: default; user-select: none; }
   for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
 
   // Le contenu d'une porte (lien, titre, accroche) n'est inséré dans la page qu'une fois la porte ouvrable
-  // (jour atteint, ou mode ?debug) : avant, le DOM ne contient qu'un cadre vide.
+  // (jour atteint) : avant, le DOM ne contient qu'un cadre vide.
   function inside(n) {
     const c = byNum.get(n);
     if (!c) return `<div class="inside soon" inert><div class="n">${pad(n)}</div><div class="kicker">${esc(T("index.surprise"))}</div><p>${esc(T("index.soon"))}</p></div>`;
@@ -301,12 +283,11 @@ header.hero h1 span { cursor: default; user-select: none; }
     const dec = now.getMonth() === M;
     const stats = [[opened.size, T("index.statOpened")], [DOORS - opened.size, T("index.statToOpen")], [list.length, T(list.length > 1 ? "index.statCapsules" : "index.statCapsule")]];
     document.getElementById("stats").innerHTML = stats.map(([n, l]) => `<div class="stat"><b>${n}</b><span>${l}</span></div>`).join("");
-    if (DEBUG) msg.innerHTML = T("index.debugMsg");
-    else if (!dec) {
+    if (!dec) {
       const first = new Date(now.getFullYear() + (now.getMonth() > M ? 1 : 0), M, 1);
       const days = Math.ceil((first - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5);
       msg.innerHTML = T("index.countdown", { mois: mois(), reste: days > 0 ? T("index.countdownDays", { n: days, s: days > 1 ? "s" : "" }) : "" });
-    } else msg.innerHTML = `${TEST ? T("index.testPrefix") : ""}${T("index.today", { jour: now.getDate(), mois: mois(), max: Math.min(now.getDate(), DOORS) })}`.replace(/^./, c => c.toUpperCase());
+    } else msg.innerHTML = T("index.today", { jour: now.getDate(), mois: mois(), max: Math.min(now.getDate(), DOORS) }).replace(/^./, c => c.toUpperCase());
   }
 
   // ---------- Effet d'ouverture : explosion de particules or + onde de choc ----------
@@ -369,11 +350,6 @@ header.hero h1 span { cursor: default; user-select: none; }
   grid.querySelectorAll(".door.open").forEach(d => d.classList.add("instant"));
   requestAnimationFrame(() => requestAnimationFrame(() => grid.querySelectorAll(".instant").forEach(d => d.classList.remove("instant"))));
 
-  if (DEBUG) {
-    document.getElementById("debug").classList.add("on");
-    document.getElementById("openAll").onclick = () => { grid.querySelectorAll(".door:not(.open)").forEach((d, i) => setTimeout(() => openDoor(d), i * 90)); };
-    document.getElementById("closeAll").onclick = () => { opened.clear(); refresh(); };
-  }
   refresh();
   // Changement de langue à chaud : textes fixes, contenu des portes déjà ouvrables, messages.
   I18N.onChange(() => {
