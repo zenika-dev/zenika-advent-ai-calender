@@ -16,4 +16,4 @@ Site : https://zenika-dev.github.io/zenika-advent-ai-calender/
 
 ## Publication
 
-Chaque push sur `main` reconstruit et publie le site avec GitHub Pages (`.github/workflows/deploy.yml`). Le site est public, sans mot de passe.
+Chaque push sur `main` reconstruit (`npm ci`, manifeste, `tools/build-site.mjs`, minification avec esbuild par `tools/minify.mjs`, puis `tools/harden.mjs` qui injecte une Content-Security-Policy avec le hash des scripts inline) et publie le site avec GitHub Pages (`.github/workflows/deploy.yml`). Le site est public, sans mot de passe.

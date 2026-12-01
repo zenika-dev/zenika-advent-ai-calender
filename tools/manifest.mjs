@@ -33,6 +33,7 @@ for (const fichier of readdirSync(dir).filter(f => f.endsWith(".html")).sort()) 
   pages.forEach((p, i) => {
     if (!p.titre) problems.push(`${fichier} : page ${i + 1} sans titre`);
     if (!p.forme?.type) problems.push(`${fichier} : page ${i + 1} sans forme`);
+    if (p.source?.url && !/^https:\/\//.test(p.source.url)) problems.push(`${fichier} : page ${i + 1} : l'URL de la source doit être en https`);
     if (i > 0 && p.forme?.type === pages[i - 1].forme?.type && p.forme?.type !== "texte") problems.push(`${fichier} : pages ${i} et ${i + 1} ont la même forme "${p.forme.type}"`);
   });
   entries.push({

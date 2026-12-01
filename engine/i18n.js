@@ -1,8 +1,3 @@
-/* Capsules IA · internationalisation FR / EN, partagée par l'index et les capsules.
-   - Langue : choix mémorisé (localStorage) > langue du navigateur (fr* → fr, sinon en).
-   - ?lang=fr|en dans l'URL force la langue (et la mémorise).
-   - Le français reste la source ; l'anglais est une surcouche (window.CAPSULE_EN dans chaque capsule).
-   Expose window.I18N : { lang, t(clé, ...args), localize(CAPSULE, CAPSULE_EN), switcher(parent), onChange(fn) }. */
 (function () {
   "use strict";
   const KEY = "capsules-ia-lang", LANGS = ["fr", "en"];
@@ -101,7 +96,6 @@
     listeners.forEach(fn => fn(lang));
   }
 
-  // Applique la surcouche anglaise à une capsule (copie ; l'original français n'est pas modifié).
   function localize(C, EN) {
     if (lang === "fr" || !C || !EN) return C;
     const out = Object.assign({}, C);
@@ -123,7 +117,6 @@
     btn.setAttribute("aria-pressed", on ? "true" : "false");
   }
 
-  // Sélecteur FR | EN (deux boutons). Style injecté une fois ; reprend les jetons de tokens.css si présents.
   function switcher(parent) {
     if (!document.getElementById("i18n-style")) {
       const st = document.createElement("style"); st.id = "i18n-style";

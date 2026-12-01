@@ -35,7 +35,7 @@
   const sources = [];
   const srcKey = x => x.url || x.label;
   steps.forEach(s => { if (s.source && !sources.some(x => srcKey(x) === srcKey(s.source))) sources.push(s.source); });
-  const srcLink = x => x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.label)}</a>` : `<span>${esc(x.label)}</span>`;
+  const srcLink = x => /^https:\/\//.test(x.url || "") ? `<a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.label)}</a>` : `<span>${esc(x.label)}</span>`;
 
   const stepsHTML = steps.map(s => {
     let h = `<section class="step${s.hero ? " hero" : ""}"><div class="pin"><div class="card">`;

@@ -218,7 +218,6 @@ header.hero h1 span { cursor: default; user-select: none; }
   const KEY = "capsules-avent-" + now.getFullYear();
   const isOpenable = n => now.getMonth() === M && n <= now.getDate();
   const q = sel => document.querySelector(sel);
-  // Textes fixes de la page (re-appliqués à chaque changement de langue).
   function applyStatic() {
     document.title = T("doc.title");
     q(".hero .kicker").textContent = T("index.kicker", { mois: mois() });
@@ -229,7 +228,6 @@ header.hero h1 span { cursor: default; user-select: none; }
   applyStatic();
   I18N.switcher(document.getElementById("lang-slot"));
 
-  // Mémoire des portes ouvertes.
   let opened = new Set();
   try { opened = new Set(JSON.parse(localStorage.getItem(KEY) || "[]")); } catch (e) {}
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify([...opened])); } catch (e) {} };
@@ -351,7 +349,6 @@ header.hero h1 span { cursor: default; user-select: none; }
   requestAnimationFrame(() => requestAnimationFrame(() => grid.querySelectorAll(".instant").forEach(d => d.classList.remove("instant"))));
 
   refresh();
-  // Changement de langue à chaud : textes fixes, contenu des portes déjà ouvrables, messages.
   I18N.onChange(() => {
     applyStatic();
     grid.querySelectorAll(".door").forEach(d => {
