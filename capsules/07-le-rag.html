@@ -80,6 +80,51 @@ window.CAPSULE = {
   }
 };
 </script>
+<script>
+window.CAPSULE_EN = {
+  theme: "The basics", titre: "RAG", accroche: "Before answering, the AI can search your documents. RAG cuts down on made-up answers, as long as the search finds the right passage.", duree: "2 min",
+  pages: [
+    { kicker: "The principle",
+      titre: "steps: search, add to the context, answer",
+      texte: "RAG (retrieval-augmented generation) first finds the passages closest to the question in your documents, adds them to the context, then lets the AI answer with them in front of it.",
+      source: { label: "Anthropic · Introducing Contextual Retrieval" } },
+    { kicker: "The origin", chiffre: "21M",
+      titre: "100-word passages in the original RAG index",
+      texte: "The term dates from 2020: researchers split Wikipedia into 21 million passages of 100 words and had the model search them before answering. Your document base plays that role.",
+      source: { label: "Lewis et al. · Retrieval-Augmented Generation (2020)" } },
+    { kicker: "The gain",
+      titre: "Grounded in documents, the AI makes less up",
+      texte: "In 2021, researchers showed that a search step clearly reduces a chatbot's hallucinations, according to human raters. Less does not mean never.",
+      source: { label: "Shuster et al. · Retrieval Augmentation Reduces Hallucination" } },
+    { kicker: "Freshness", chiffre: "68%",
+      titre: "correct answers with up-to-date documents, versus 4% with outdated ones",
+      texte: "Same model, same question: \"Who leads this country?\". With 2016 documents, it is almost always wrong, because leaders have changed. With 2018 ones, it answers correctly 68 times out of 100. To update knowledge, you replace the documents, not the model.",
+      source: { label: "Lewis et al. · Retrieval-Augmented Generation (2020)" } },
+    { kicker: "Chunking", segments: ["+3%"],
+      titre: "An isolated passage loses its context: +3% of what?",
+      texte: "RAG splits documents into passages of a few hundred tokens. On its own, \"revenue grew by 3%\" says neither which company nor which quarter: search struggles to find it.",
+      source: { label: "Anthropic · Introducing Contextual Retrieval" } },
+    { kicker: "Search", chiffre: "5.7 → 1.9",
+      titre: "% of useful passages missed, with context and reranking",
+      texte: "In Anthropic's tests, 5.7% of relevant passages miss the top 20 results. Adding context to each passage, then reranking the results, brings that failure rate down to 1.9%. Measured in September 2024.",
+      source: { label: "Anthropic · Introducing Contextual Retrieval" } },
+    { kicker: "The alternative",
+      titre: "pages: below that, paste everything into the prompt, no RAG",
+      texte: "If your knowledge base fits in about 200,000 tokens, roughly 500 pages, you can attach all of it to the request. RAG becomes useful once the base exceeds the context window.",
+      source: { label: "Anthropic · Introducing Contextual Retrieval" } }
+  ],
+  aRetenir: {
+    titre: "Four habits",
+    points: [
+      "<b>Rely on your documents.</b> An AI that answers from retrieved passages makes less up than one answering from memory.",
+      "<b>Take care with chunking.</b> An isolated passage should say what it is about: company, date, topic.",
+      "<b>Check the search.</b> Verify that the right passage is found, then that it is used in the answer.",
+      "<b>Compare with a long prompt.</b> For a small base, attaching everything to the request is simpler than RAG."
+    ]
+  }
+};
+</script>
+<script src="../engine/i18n.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="../engine/capsule.js"></script>
 </body>

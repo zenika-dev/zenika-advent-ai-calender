@@ -81,6 +81,49 @@ window.CAPSULE = {
   }
 };
 </script>
+<script>
+window.CAPSULE_EN = {
+  theme: "Usage & Methodology", titre: "Spec-Driven", accroche: "With Spec-Driven Development, the effort shifts from code to clear specifications, so the AI delivers the expected result with no unpleasant surprises.", duree: "2 min",
+  pages: [
+    { kicker: "The principle",
+      titre: "The specification becomes the central unit of work",
+      texte: "A specification precisely describes the expected result and its success criteria. The AI executes within that frame instead of guessing from an isolated prompt. Your value lies in the clarity of the need." },
+    { kicker: "The comparison",
+      titre: "From the ticket reviewed at the end to the continuously validated spec",
+      texte: "Before, a ticket described a task for a colleague and errors surfaced at the final review. Now the spec fixes the intent and verifiable criteria: the AI produces, the human validates compliance." },
+    { kicker: "The cycle", chiffre: "6",
+      titre: "specifications mark the cycle, from idea to retirement",
+      texte: "Business intent, design, code and tests, operations, opportunities, retirement: each stage hands a standardized spec to the next. Every handoff relies on measurable evidence, not verbal assumptions." },
+    { kicker: "The tools", chiffre: "5",
+      titre: "steps in GitHub Spec Kit, an open toolkit for AI agents",
+      texte: "Spec Kit (MIT license) guides the agent through five commands: constitution (the project's rules), specify (what we want), plan (how), tasks (the breakdown), then implement. It installs in your repository and works with several agents, including Claude Code, GitHub Copilot, Gemini CLI and Cursor.",
+      source: { label: "GitHub · github/spec-kit" } },
+    { kicker: "The tools", chiffre: "4",
+      titre: "steps in BMAD, an open method that installs in your agent",
+      texte: "BMAD (MIT license) adds specialized agents (analyst, product manager, architect, developer) to Claude Code or GitHub Copilot, following a loop: clarify, plan, build and verify, then adjust. The work lives in a ticket tree (initiative, epic, story) where each ticket serves as a spec. The method evolves fast: check its version.",
+      source: { label: "BMAD · How BMAD works" } },
+    { kicker: "Perspective",
+      titre: "Three levels of spec, and tools that evolve fast",
+      texte: "Birgitta Böckeler (Thoughtworks) distinguishes the spec written before the task (spec-first), the spec kept afterwards (spec-anchored) and the spec as the only thing a human edits (spec-as-source). She finds some tools heavy, and the Technology Radar speaks of approaches still being developed: start light, with a short, verifiable spec.",
+      source: { label: "Martin Fowler · Understanding SDD: Kiro, spec-kit, Tessl" } },
+    { kicker: "The pitfall",
+      titre: "Generating without resolving ambiguities makes rework explode",
+      texte: "The AI doesn't guess implicit conventions: it applies an incomplete request to the letter. Every question left open becomes a drift discovered late, at integration, then rework." },
+    { kicker: "In practice",
+      titre: "No code until the spec is verifiable",
+      texte: "Before launching the AI, check the spec: published API contract, testable acceptance criteria, every question settled or assigned to a named person. Only then does the AI execute." }
+  ],
+  aRetenir: {
+    titre: "Three habits",
+    points: [
+      "<b>Write verifiable criteria.</b> Express your requests and acceptance criteria in measurable terms, with no vague adjectives.",
+      "<b>Clear up gray areas.</b> Handle edge cases and open questions before launching the AI: it doesn't guess unwritten conventions.",
+      "<b>Keep the verdict.</b> Intent and final validation remain your responsibility; the AI executes."
+    ]
+  }
+};
+</script>
+<script src="../engine/i18n.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="../engine/capsule.js"></script>
 </body>

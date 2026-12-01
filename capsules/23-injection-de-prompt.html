@@ -87,6 +87,28 @@ window.CAPSULE = {
   }
 };
 </script>
+<script>
+window.CAPSULE_EN = {
+  theme: "Governance & Accountability", titre: "Prompt injection", accroche: "An email, a web page or a ticket that AI reads can contain hidden orders. Knowing why lets you limit the damage.", duree: "2 min",
+  pages: [
+    { kicker: "The principle", segments: ["READ", "=", "OBEY"], titre: "For a model, a sentence it reads can count as an order", texte: "A model doesn't distinguish your instructions from the text it processes: everything reaches it as text to follow. OWASP ranks prompt injection first among AI application risks.", source: { label: "OWASP · LLM01:2025 Prompt Injection" } },
+    { kicker: "Two doors", chiffre: "2", titre: "ways to inject: through the user or through content that is read", texte: "Direct: the user writes a hijacked instruction themselves. Indirect: the order hides in a website, file or email the AI reads for you. The second escapes the user, who doesn't see it.", source: { label: "OWASP · LLM01:2025 Prompt Injection" } },
+    { kicker: "The origin", titre: "Indirect injection was demonstrated as early as 2023, on Bing Chat", texte: "Researchers show that the attacker doesn't need to talk to the model: they plant their instructions in data the AI will go and read. They tested it on Bing Chat and on code-completion tools.", source: { label: "Greshake et al. · Not what you've signed up for (arXiv)" } },
+    { kicker: "The pitfall", titre: "A hidden instruction doesn't need to be visible to a human", texte: "It's enough for the model to read the text, even if invisible on screen. You summarize a page or a document: an order slipped into a single sheet of the stack can change the AI's behavior.", source: { label: "OWASP · LLM01:2025 Prompt Injection" } },
+    { kicker: "The real case", chiffre: "9.3", titre: "out of 10: the severity of a flaw triggered by a simple email", texte: "In 2025, the \"EchoLeak\" flaw (CVE-2025-32711) made it possible to pull company data out of Microsoft 365 Copilot via a booby-trapped email, with no click at all. Microsoft fixed it.", source: { label: "TechRepublic · EchoLeak, Microsoft 365 Copilot" } },
+    { kicker: "The limit", chiffre: "11.2%", titre: "of attacks still succeed after a vendor's countermeasures", texte: "On Anthropic's browsing agent (August 2025 tests), 23.6% of targeted attacks succeeded without protection. Countermeasures bring that down to 11.2%: the vendor acknowledges there's work left.", source: { label: "Anthropic · Piloting Claude in Chrome" } },
+    { kicker: "The rule of three", chiffre: "3", titre: "capabilities to never combine in a single agent", texte: "Access to private data, reading untrusted content, a way to communicate externally. With all three, an injection becomes data theft. Remove one: providers won't do it for you.", source: { label: "Simon Willison · The lethal trifecta" } },
+    { kicker: "Countermeasures", titre: "Limit rights and have risky actions approved", texte: "OWASP promises no foolproof prevention, but recommends three levers: least privilege, human approval for sensitive actions, and marking untrusted content.", source: { label: "OWASP · LLM01:2025 Prompt Injection" } }
+  ],
+  aRetenir: { titre: "Four reflexes", points: [
+    "<b>Distrust what the agent reads.</b> Email, web page, ticket or tool result: any external content can contain orders.",
+    "<b>Separate the three capabilities.</b> Private data, external content and sending outward never go together.",
+    "<b>Limit rights.</b> Give the agent strictly what it needs for its task.",
+    "<b>Approve sensitive actions.</b> Sending, deleting, paying: a person approves before execution."
+  ] }
+};
+</script>
+<script src="../engine/i18n.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="../engine/capsule.js"></script>
 </body>

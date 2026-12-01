@@ -103,6 +103,31 @@ window.CAPSULE = {
   }
 };
 </script>
+<script>
+window.CAPSULE_EN = {
+  theme: "Wrap-up", titre: "The wrap-up", accroche: "Twenty-three capsules, one common thread: AI proposes, you decide. Here is what you take away, in twelve pages.", duree: "3 min",
+  pages: [
+    { kicker: "The path", chiffre: "24", titre: "doors, from the basics to governance", texte: "You went through the basics (token, prompt, context), the uses (spec, agent, MCP) and then governance (data, autonomy, security). Each step built on the previous one." },
+    { kicker: "The common thread", segments: ["CONTEXT"], titre: "AI only knows what you show it", texte: "Prompt, context window, Nexus, skills: it all comes down to what the agent has in front of it when it answers. An unwritten rule doesn't exist for it." },
+    { kicker: "The bill", chiffre: "× 5", titre: "the answer costs more than the question", texte: "An output token costs about five times an input token. Asking short, starting from a fresh conversation and choosing the smallest model that does the job all cut the bill." },
+    { kicker: "The agent", titre: "What the agent reads can give it hidden orders", texte: "An agent acts with tools (MCP). Every connected tool uses up context, and an email or page it reads can hide instructions: connect few and approve at the steps that matter." },
+    { kicker: "The spec", segments: ["FAST", "→", "2 s"], titre: "Replace every adjective with a threshold you can check", texte: "AI can't guess what \"fast\" means. A numeric criterion (\"response in under 2 seconds\") can be verified, an adjective can't. Illustrative example." },
+    { kicker: "The proof", titre: "Test on your cases before changing prompt or model", texte: "A public score says nothing about your uses. Replay a set of real cases before any change: you see what improves and what regresses." },
+    { kicker: "The pitfall", segments: ["SURE", "≠", "TRUE"], titre: "A confident answer is not a true answer", texte: "AI makes things up with aplomb, tells you you're right and gets approved without being read. The countermeasures: check at the source, ask for the counter-argument, review a sample." },
+    { kicker: "The review", titre: "A green test that checks nothing protects you from nothing", texte: "AI can invent a dependency or a field that doesn't exist, and write tests that pass while proving nothing. Review the business rule at its source, in small changes." },
+    { kicker: "Autonomy", titre: "the tokens of a multi-agent system, compared with a chat", texte: "Anthropic measured about 15 times more tokens for a system of several agents than for a simple chat. Autonomy has to be earned: start simple and count the bill." },
+    { kicker: "The safeguards", titre: "Data, secrets, tools: nothing leaves without control", texte: "Classify your data, never paste a secret, connect only approved tools, keep an alternative to the model. These safeguards don't depend on AI." },
+    { kicker: "The rule", titre: "Behind every decision, there is a person's name", texte: "AI prepares, proposes and executes. The team sets the intent, approves and signs: a production release carries the name of a guarantor, never that of an agent." },
+    { kicker: "The last word", segments: ["MERRY", "CHRISTMAS"], titre: "Thank you for opening every door", texte: "Merry Christmas to you and your teams. Keep one gesture from this calendar for the year ahead: AI will help you all the better as you stay in control." }
+  ],
+  aRetenir: { titre: "Three reflexes", points: [
+    "<b>Give the context.</b> What AI can't see, it invents or ignores.",
+    "<b>Review before approving.</b> Aplomb and complacency are corrected by reading and counter-arguments.",
+    "<b>Name the guarantor.</b> AI prepares, a person decides and signs."
+  ] }
+};
+</script>
+<script src="../engine/i18n.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="../engine/capsule.js"></script>
 </body>

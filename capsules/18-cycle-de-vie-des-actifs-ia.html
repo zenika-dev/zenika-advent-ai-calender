@@ -112,6 +112,69 @@ window.CAPSULE = {
   }
 };
 </script>
+<script>
+window.CAPSULE_EN = {
+  "theme": "Usage & Methodology",
+  "titre": "A skill's life",
+  "accroche": "Prompts, skills, agents: once shared, they become assets. Like code, they are born, serve, age and are retired.",
+  "duree": "2 min",
+  "pages": [
+    {
+      "kicker": "The principle",
+      "titre": "A skill is a reusable instruction, shared like code",
+      "texte": "A prompt is an instruction given to the AI. A skill gathers the instructions an agent applies for a specific task, such as qualifying a request. Shared across teams, it becomes an asset to manage."
+    },
+    {
+      "kicker": "The cycle",
+      "titre": "states: draft, active, to revalidate, retired, replaced",
+      "texte": "Every shared prompt, skill or agent goes through these stages. The same cycle applies to context and to specs: anything agents read can stop being reliable and must then be revalidated."
+    },
+    {
+      "kicker": "The ID card",
+      "titre": "A shared asset always has an owner and a validation date",
+      "texte": "Its level (company, program or team), its registry, its owner, the date of its last validation and the AI model it was validated with go with it. Without a named owner, nobody knows who fixes it when it drifts."
+    },
+    {
+      "kicker": "Promotion",
+      "titre": "Nothing is governed until it is promoted or deprecated",
+      "texte": "A draft stays local to a team: free, but invisible to others. Its move to sharing, promotion, follows criteria set by an owner, the person who runs the skills library."
+    },
+    {
+      "kicker": "The pitfall",
+      "titre": "No skill change without a replay on real cases",
+      "texte": "Changing an instruction changes the behavior of every agent that uses it. Each change to a prompt, skill or model is first replayed on production traces; it is kept only if it does better."
+    },
+    {
+      "kicker": "Revalidation",
+      "titre": "A skill doesn't expire with time, it is revalidated when the model changes",
+      "texte": "A skill has no expiry date: the passing of time doesn't wear it out. However, it was validated with a specific model. If another model uses it, or the usual model is updated, nothing guarantees the same result: the skill goes back to \"to revalidate\", replayed on real cases. It remains available, but only becomes a standing instruction once revalidated."
+    },
+    {
+      "kicker": "Ownership",
+      "titre": "An asset belongs to a role, not to a person",
+      "texte": "When someone changes jobs, the asset keeps an owner: the role answers for it, and responsibility moves with it. Otherwise, a single departure is enough to orphan a skill.",
+      "segments": [
+        "ROLE"
+      ]
+    },
+    {
+      "kicker": "Retirement",
+      "titre": "Retired or replaced, an asset always leaves a path",
+      "texte": "An asset is retired on a set date, with an owner and a migration path. When replaced, it keeps a link to its successor. Same rule for an AI model that hasn't been called in a long time."
+    }
+  ],
+  "aRetenir": {
+    "titre": "Four habits",
+    "points": [
+      "<b>Promote what's useful.</b> A good prompt left local only benefits its team.",
+      "<b>Name an owner.</b> A shared asset has a responsible role and a validation date.",
+      "<b>Replay before changing.</b> Test every change on real cases before rolling it out.",
+      "<b>Retire cleanly.</b> A date, an owner, a path to the replacement."
+    ]
+  }
+};
+</script>
+<script src="../engine/i18n.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="../engine/capsule.js"></script>
 </body>

@@ -93,6 +93,51 @@ window.CAPSULE = {
   }
 };
 </script>
+<script>
+window.CAPSULE_EN = {
+  theme: "The basics", titre: "The agent", accroche: "An assistant answers, an agent acts. It chains actions on its own with your tools: more powerful, more costly, and in need of guardrails.", duree: "2 min",
+  pages: [
+    { kicker: "The principle",
+      titre: "An agent is an AI that acts in a loop with tools",
+      texte: "An assistant answers a question. An agent picks its own next action: it calls a tool, reads the result, adjusts, and repeats until the goal is reached. A \"workflow\", by contrast, follows a path fixed in advance.",
+      source: { label: "Anthropic · Building effective agents" } },
+    { kicker: "Order of magnitude", chiffre: "≈ 12 h",
+      titre: "of expert work, completed half the time by an agent",
+      texte: "In METR's tracking, Claude Opus 4.6 (February 2026) succeeds at half of the tasks that take a specialist about 12 hours. That duration doubles every few months. But half the time it fails: supervision remains essential.",
+      source: { label: "METR · Time horizons of frontier AI models" } },
+    { kicker: "The bill", chiffre: "× 15",
+      titre: "more tokens for several agents than for a simple chat",
+      texte: "An agent uses about 4 times more tokens than a conversation; several cooperating agents, about 15 times more. Keep them for tasks whose value justifies the cost.",
+      source: { label: "Anthropic · Our multi-agent research system" } },
+    { kicker: "Reliability", chiffre: "< 25%",
+      titre: "chance of succeeding 8 times in a row at the same task",
+      texte: "In 2024, even GPT-4o completed fewer than half of the tasks in a simulated customer service setting, and rarely consistently. Over a long chain of actions, each small error adds up.",
+      source: { label: "Sierra · τ-bench" } },
+    { kicker: "The risk", chiffre: "11.2%",
+      titre: "of hidden-instruction attacks still succeed, even with safeguards",
+      texte: "An instruction hidden in an email or a page can hijack the agent: a fake security email got it to wipe an inbox. Restricted sites, confirmation before buying or sharing, hardened instructions: the rate drops from 23.6% to 11.2%.",
+      source: { label: "Anthropic · Piloting Claude for Chrome" } },
+    { kicker: "The pitfall", chiffre: "> 40%",
+      titre: "of AI agent projects abandoned by the end of 2027, Gartner predicts",
+      texte: "Runaway costs, unclear value, poorly managed risks. Gartner also calls out \"agent washing\": ordinary assistants rebranded as agents. Out of thousands of vendors, only about 130 would offer real ones.",
+      source: { label: "Gartner · 40% of agentic AI projects canceled" } },
+    { kicker: "In practice",
+      titre: "Start simple and keep human checkpoints",
+      texte: "Anthropic recommends the simplest possible solution, adding autonomy only when it brings something. A good agent stops to ask for input at key steps or when it gets stuck.",
+      source: { label: "Anthropic · Building effective agents" } }
+  ],
+  aRetenir: {
+    titre: "Four habits",
+    points: [
+      "<b>Pick the simplest option.</b> An assistant or a workflow is often enough; an agent, when the task demands it.",
+      "<b>Count the cost.</b> An agent uses far more tokens than a conversation.",
+      "<b>Beware of what it reads.</b> An email or a page can hide instructions.",
+      "<b>Stay in control.</b> Build in human approvals at the steps that matter."
+    ]
+  }
+};
+</script>
+<script src="../engine/i18n.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="../engine/capsule.js"></script>
 </body>

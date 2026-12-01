@@ -98,6 +98,23 @@ window.CAPSULE = {
   }
 };
 </script>
+<script>
+window.CAPSULE_EN = {
+  theme: "The basics", titre: "Hallucination", accroche: "An AI can invent a wrong answer with total confidence. Understanding why helps you spot the trap and protect yourself.", duree: "2 min",
+  pages: [
+    {"kicker":"The principle","titre":"AI guesses rather than admit it doesn't know","texte":"A model predicts the most plausible continuation, not the truest. According to OpenAI researchers, its training and tests reward an attempted answer over an admission of uncertainty.","source":{"label":"OpenAI (Kalai et al.) · Why LMs Hallucinate"}},
+    {"kicker":"The rules of the game","titre":"benchmarks gives some credit to \"I don't know\"","texte":"Leaderboards grade models like a multiple-choice quiz with no negative marking: guessing pays more than abstaining. So models learn to always answer, even without knowing.","chiffre":"1 in 10","source":{"label":"OpenAI (Kalai et al.) · Why LMs Hallucinate"}},
+    {"kicker":"The comparison","titre":"wrong answers for a model that almost never abstains","texte":"On tricky factual questions, GPT-4o-mini answers 99% of them and is wrong 9 times out of 10. Claude 3 Haiku abstains on 75% of questions and is wrong in only 19.6% of cases.","chiffre":"90.5%","source":{"label":"OpenAI (Wei et al.) · SimpleQA"}},
+    {"kicker":"Rule of thumb","titre":"of summaries invent a detail, for the best model","texte":"Even when given the text, a model can add what isn't in it. On Vectara's October 2026 leaderboard, that rate reaches 7% for GPT-5.4 and 10.6% for Claude Sonnet 4.6.","chiffre":"1.8%","source":{"label":"Vectara · Hallucination Leaderboard"}},
+    {"kicker":"The pitfall","titre":"fake court decisions, cited by lawyers in 2023","texte":"In Mata v. Avianca, ChatGPT invented these precedents, then insisted they were \"real.\" The New York court imposed a $5,000 fine: a confident answer proves nothing.","source":{"label":"SDNY Federal Court · Mata v. Avianca"}},
+    {"kicker":"The scale","titre":"court cases worldwide involve fabricated content","texte":"A researcher tracks court decisions where an AI produced false citations or references. Each dot here is a case, and the list grows every week.","chiffre":"2,305","source":{"label":"Damien Charlotin · AI Hallucination Cases"}},
+    {"kicker":"The limit","titre":"errors, even for tools backed by sources","texte":"On legal questions, general-purpose chatbots were wrong 58 to 82% of the time. Specialized tools, which search document databases, do far better but still stay above 17%.","chiffre":"> 17%","source":{"label":"Stanford HAI · AI on Trial"}},
+    {"kicker":"The remedy","titre":"Tell the AI it's allowed not to know","texte":"OpenAI researchers suggest an instruction like: \"Only answer if you're more than 90% sure; a mistake costs 9 points, an 'I don't know' costs zero.\" Abstaining then stops being a failure.","source":{"label":"OpenAI (Kalai et al.) · Why LMs Hallucinate"}}
+  ],
+  aRetenir: {"titre":"Four reflexes","points":["<b>Distrust confidence.</b> A confident answer is not a true answer.","<b>Verify before reusing.</b> Figures, quotes and references get checked at the source.","<b>Provide your documents.</b> Grounded in sources, the AI errs less, without becoming infallible.","<b>Allow doubt.</b> Tell it an \"I don't know\" beats an invention."]}
+};
+</script>
+<script src="../engine/i18n.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="../engine/capsule.js"></script>
 </body>

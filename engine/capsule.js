@@ -13,8 +13,10 @@
    ===================================================================== */
 (function () {
   "use strict";
-  const C = window.CAPSULE;
-  if (!C) { document.body.textContent = "window.CAPSULE manquant."; return; }
+  const L = window.I18N;   // engine/i18n.js (chargé avant ce script)
+  const C = L ? L.localize(window.CAPSULE, window.CAPSULE_EN) : window.CAPSULE;
+  const tr = (k, v) => L ? L.t(k, v) : k;
+  if (!C) { document.body.textContent = tr("cap.missing"); return; }
 
   const pad = n => String(n).padStart(2, "0");
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -23,13 +25,13 @@
 
   // ---------- Étapes : ouverture + pages + à retenir ----------
   const steps = [
-    { hero: true, forme: { type: "nuage" }, kicker: `Capsule IA · ${C.duree || "2 min"}`, titre: C.titre, texte: C.accroche, hint: "Faites défiler ↓" },
+    { hero: true, forme: { type: "nuage" }, kicker: tr("cap.kicker", { duree: C.duree || "2 min" }), titre: C.titre, texte: C.accroche, hint: tr("cap.hint") },
     ...(C.pages || []),
-    { outro: true, forme: { type: "anneau", segments: (C.aRetenir?.points || []).length || 3 }, kicker: "À retenir", titre: C.aRetenir?.titre || "À retenir", points: C.aRetenir?.points || [] }
+    { outro: true, forme: { type: "anneau", segments: (C.aRetenir?.points || []).length || 3 }, kicker: tr("cap.takeaways"), titre: C.aRetenir?.titre || tr("cap.takeaways"), points: C.aRetenir?.points || [] }
   ];
 
   // ---------- DOM ----------
-  document.documentElement.lang = "fr";
+  if (!L) document.documentElement.lang = "fr";
   const sources = [];
   const srcKey = x => x.url || x.label;
   steps.forEach(s => { if (s.source && !sources.some(x => srcKey(x) === srcKey(s.source))) sources.push(s.source); });
@@ -45,7 +47,7 @@
     }
     if (s.texte) h += `<p class="body">${esc(s.texte)}</p>`;
     if (s.points) h += `<ol class="takeaways">${s.points.map(li => `<li><span>${li}</span></li>`).join("")}</ol>`;
-    if (s.source) h += `<div class="src">Source : ${srcLink(s.source)}</div>`;
+    if (s.source) h += `<div class="src">${esc(tr("cap.source"))} ${srcLink(s.source)}</div>`;
     if (s.outro && sources.length) h += `<div class="sources src">${sources.map(srcLink).join("")}</div>`;
     if (s.hint) h += `<div class="hint">${esc(s.hint)}</div>`;
     return h + `</div></div></section>`;
@@ -54,12 +56,13 @@
   document.body.insertAdjacentHTML("afterbegin", `
     <canvas id="stage" aria-hidden="true"></canvas>
     <header class="topbar">
-      <span class="brand"><img src="${ENGINE}img/zenika-monogramme.svg" alt="Zenika" height="22" width="22"><a href="${esc(indexHref)}">← Capsules</a> · <b>n°${pad(C.numero)}</b> <span class="serie">· ${esc(C.theme || "")}</span></span>
-      <span><b>${esc(C.titre)}</b> · <span class="count" id="tb-count"></span></span>
+      <span class="brand"><img src="${ENGINE}img/zenika-monogramme.svg" alt="Zenika" height="22" width="22"><a href="${esc(indexHref)}">${esc(tr("cap.back"))}</a> · <b>n°${pad(C.numero)}</b> <span class="serie">· ${esc(C.theme || "")}</span></span>
+      <span class="tb-right"><span class="tb-title"><b>${esc(C.titre)}</b> · </span><span class="count" id="tb-count"></span><span id="tb-lang"></span></span>
     </header>
     <main id="steps">${stepsHTML}</main>
     <div class="progress" aria-hidden="true"><i id="bar"></i></div>`);
-  if (!document.title) document.title = `${C.titre} · Capsule IA ${pad(C.numero)}`;
+  document.title = tr("cap.title", { titre: C.titre, n: pad(C.numero) });
+  if (L) { L.switcher(document.getElementById("tb-lang")); L.onChange(() => location.reload()); }   // la scène est construite une fois : on recharge pour changer de langue
   // Favicon Zenika (monogramme), ajouté une fois pour toutes les capsules.
   if (!document.querySelector('link[rel~="icon"]')) {
     [["icon", "image/svg+xml", "zenika-monogramme.svg"], ["icon", "image/png", "zenika-favicon-192.png"], ["apple-touch-icon", "", "zenika-favicon-192.png"]].forEach(([rel, type, f]) => {

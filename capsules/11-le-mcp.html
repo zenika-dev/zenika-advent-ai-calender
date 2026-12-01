@@ -85,6 +85,53 @@ window.CAPSULE = {
   }
 };
 </script>
+<script>
+window.CAPSULE_EN = {
+  theme: "The basics", titre: "MCP", accroche: "MCP is the standard plug that connects an AI to your tools and data. A connector written once works for every assistant.", duree: "2 min",
+  pages: [
+    { kicker: "The principle",
+      titre: "A standard plug between the AI and your tools",
+      texte: "The Model Context Protocol, open-sourced by Anthropic in November 2024, sets a single way to connect an AI assistant to data and tools. Like a USB-C plug: whatever the brand, it connects.",
+      source: { label: "Anthropic · Introducing the Model Context Protocol" } },
+    { kicker: "The problem", chiffre: "50 → 15",
+      titre: "connectors to link 5 assistants to 10 tools",
+      texte: "Without a standard, each assistant needs a custom connector per tool: 5 × 10 = 50. With MCP, each one speaks the protocol once: 5 + 10 = 15. The example is illustrative, but the math holds at any scale." },
+    { kicker: "The architecture",
+      titre: "The application opens a dedicated line to each server",
+      texte: "The host is the AI application (Claude, VS Code...). For each MCP server, local or remote, it creates a client that keeps its own connection. Adding a tool just means plugging in one more server.",
+      source: { label: "MCP · Architecture overview" } },
+    { kicker: "The building blocks",
+      titre: "A server offers tools, resources and prompts",
+      texte: "Resources provide things to read (files, records), prompts offer conversation templates. Only tools act: query, send, write. They are the ones that call for the most vigilance.",
+      source: { label: "MCP · Architecture overview" } },
+    { kicker: "The trajectory",
+      titre: "From an Anthropic project to a Linux Foundation standard",
+      texte: "Launched in November 2024, then adopted by ChatGPT, Gemini, Microsoft Copilot and VS Code, MCP was handed over to the Agentic AI Foundation in December 2025. It no longer belongs to a single vendor.",
+      source: { label: "Anthropic · Donating MCP to the Agentic AI Foundation" } },
+    { kicker: "Order of magnitude", chiffre: "10,000+",
+      titre: "active public MCP servers at the end of 2025",
+      texte: "On top of that, SDKs see over 97 million monthly downloads. Before writing a connector, search: the one for your tool probably already exists.",
+      source: { label: "Anthropic · Donating MCP to the Agentic AI Foundation" } },
+    { kicker: "The pitfall", chiffre: "− 98.7%",
+      titre: "fewer tokens when the agent drives its tools through code",
+      texte: "Each connected tool describes how to use it in the AI's context, before your question even arrives. In an Anthropic example, going through code cuts the bill from 150,000 to 2,000 tokens. Connect few, connect useful.",
+      source: { label: "Anthropic · Code execution with MCP" } },
+    { kicker: "The limit",
+      titre: "An MCP tool runs code: your approval comes first",
+      texte: "The specification requires explicit consent before every tool call and treats the descriptions of an unknown server as untrusted. Prefer servers approved by your company and read what you authorize.",
+      source: { label: "MCP · Specification, Security and Trust & Safety" } }
+  ],
+  aRetenir: {
+    titre: "Three habits",
+    points: [
+      "<b>Search before coding.</b> An MCP server probably already exists for the tool you want to connect.",
+      "<b>Connect few.</b> Each connected tool uses context before your first question.",
+      "<b>Use approved servers.</b> Use those your company provides and read each action before authorizing it."
+    ]
+  }
+};
+</script>
+<script src="../engine/i18n.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="../engine/capsule.js"></script>
 </body>

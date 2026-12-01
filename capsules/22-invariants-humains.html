@@ -88,6 +88,28 @@ window.CAPSULE = {
   }
 };
 </script>
+<script>
+window.CAPSULE_EN = {
+  theme: "Governance & Accountability", titre: "The final say", accroche: "AI prepares, proposes and executes. But the law and the courts both demand a human behind the decision.", duree: "2 min",
+  pages: [
+    { kicker: "The precedent", chiffre: "$812", titre: "to be refunded by the airline for its chatbot's mistake", texte: "Air Canada argued that its chatbot was \"a separate legal entity\". A Canadian tribunal rejected the argument in 2024: the company is responsible for everything its site says, static page or chatbot.", source: { label: "CBC News · Air Canada liable for chatbot's bad advice" } },
+    { kicker: "The rule", titre: "A high-risk system must be monitorable by a person", texte: "The AI Act (Article 14) requires that this person can decide not to use the system, or to disregard, override or reverse its output. Oversight must protect health, safety and fundamental rights.", source: { label: "AI Act · Article 14: Human Oversight" } },
+    { kicker: "The law", chiffre: "3", titre: "safeguards when a machine alone decides something important", texte: "The GDPR (Article 22) restricts decisions based solely on automated processing. When an exception allows them, the person keeps at least the right to human intervention, to express their view and to contest.", source: { label: "GDPR · Article 22: Automated individual decision-making" } },
+    { kicker: "The triage", titre: "A single \"yes\" to three questions is enough for a person to decide", texte: "A rule of thumb, not a legal rule. Does the decision commit someone? Can it be undone? Does a rule require a human? If so, AI prepares and a person decides." },
+    { kicker: "The law knows", segments: ["BIAS"], titre: "The AI Act names the risk of following AI too quickly", texte: "It asks that the people in charge of oversight stay aware of the tendency to over-rely on the system's output: automation bias. It's not a detail, it's the main pitfall.", source: { label: "AI Act · Article 14: Human Oversight" } },
+    { kicker: "The pitfall", chiffre: "6%", titre: "of cases: a clinician discards their correct answer for the tool's", texte: "A study cited in a review of 74 works measured it. Even at 80-90% accuracy, a tool can make people abandon a good decision. Reviewing stays necessary when AI is almost always right.", source: { label: "Goddard et al. · Automation bias (JAMIA)" } },
+    { kicker: "The extra cost", chiffre: "+26%", titre: "risk of a bad decision when the tool's advice is wrong", texte: "Four comparable studies give a relative risk of 1.26: wrong advice leads people to follow an error more often than no advice at all. Help is useful, except on the day it's wrong.", source: { label: "Goddard et al. · Automation bias (JAMIA)" } },
+    { kicker: "The guarantor", titre: "A human name behind every decision that commits", texte: "This person checks the evidence, can say \"no\" and answers for the result. \"The AI did it\" is not a defense: the Air Canada case showed it." }
+  ],
+  aRetenir: { titre: "Four reflexes", points: [
+    "<b>Answer for your tools.</b> A chatbot or an agent is not a third party: the company owns what it says and does.",
+    "<b>Triage before delegating.</b> A decision that commits, is irreversible or is governed by a rule: a person decides.",
+    "<b>Review even a reliable tool.</b> Wrong advice can make you abandon a good decision.",
+    "<b>Name a guarantor.</b> A person who checks the evidence, can say no and signs."
+  ] }
+};
+</script>
+<script src="../engine/i18n.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="../engine/capsule.js"></script>
 </body>

@@ -92,6 +92,22 @@ window.CAPSULE = {
   }
 };
 </script>
+<script>
+window.CAPSULE_EN = {
+  theme: "Usage & Methodology", titre: "The prompt", accroche: "The prompt is the instruction you give the AI. Its context, examples and order noticeably change the quality of the answer.", duree: "2 min",
+  pages: [
+    {"kicker":"The principle","titre":"Write for a brilliant colleague who just arrived this morning","texte":"The model doesn't know your habits, your clients or your rules. Anthropic's test: have a poorly informed colleague read your prompt. If they're lost, the model will be too.","source":{"label":"Anthropic · Prompting best practices"}},
+    {"kicker":"The breakthrough","titre":"more right answers with \"let's think step by step\"","texte":"In 2022, that one sentence took a model from 17.7% to 78.7% success on arithmetic problems. The model lays out its steps before concluding, and makes fewer mistakes.","chiffre":"× 4.4","source":{"label":"Kojima et al. · Zero-Shot Reasoners (2022)"}},
+    {"kicker":"The nuance","titre":"Reasoning models no longer need magic phrases","texte":"So-called \"reasoning\" models already think before answering: OpenAI considers it pointless to ask them to go step by step. Instead, clearly describe the goal and the expected result.","source":{"label":"OpenAI · Reasoning best practices"}},
+    {"kicker":"Examples","titre":"examples are enough to set the format and tone","texte":"Showing beats explaining. A few varied examples, clearly separated from the instructions, tell the model what result you expect. Too similar, and they get copied down to the details.","chiffre":"3 to 5","source":{"label":"Anthropic · Prompting best practices"}},
+    {"kicker":"The pitfall","titre":"gap from a simple change of formatting","texte":"Separators, spaces, capitals: with no change in meaning, a prompt's formatting moved a model's accuracy by up to 76 points out of 100. Test your variants before adopting one.","chiffre":"76 pts","source":{"label":"Sclar et al. · Prompt formatting (2023)"}},
+    {"kicker":"Position","titre":"fewer right answers when the info is in the middle","texte":"Models make better use of the start and end of a long text. With the right information in the middle of 20 documents, accuracy dropped by more than 20%. Make the essentials stand out.","chiffre":"> 20%","source":{"label":"Liu et al. · Lost in the Middle (2023)"}},
+    {"kicker":"In practice","titre":"quality at best: documents first, question last","texte":"With long documents, put them at the top of the prompt and ask your question last. In Anthropic's tests, answer quality improved by up to 30%, especially with several documents.","chiffre":"+ 30%","source":{"label":"Anthropic · Prompting best practices"}}
+  ],
+  aRetenir: {"titre":"Four reflexes","points":["<b>Give the context.</b> Write as for a new colleague: for whom, why, what result.","<b>Show examples.</b> Three to five, varied, clearly separated from the instructions.","<b>Ask the question last.</b> Long documents at the top, the essentials highlighted.","<b>Test your variants.</b> Different formatting can change the result: compare before adopting."]}
+};
+</script>
+<script src="../engine/i18n.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="../engine/capsule.js"></script>
 </body>

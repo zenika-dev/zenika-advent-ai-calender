@@ -79,6 +79,22 @@ window.CAPSULE = {
   }
 };
 </script>
+<script>
+window.CAPSULE_EN = {
+  theme: "The basics", titre: "The context", accroche: "Everything the AI sees when it answers fits in its context window. What goes in, and what gets lost there, decides the quality of the answer.", duree: "2 min",
+  pages: [
+    {"kicker":"The principle","titre":"The model only sees what's in its context window","texte":"The context window is the model's working memory: all the text it consults to answer, its own reply included. It's separate from what it learned in training. What isn't in it doesn't exist for the model.","segments":["CONTEXT"],"source":{"label":"Anthropic · Context windows"}},
+    {"kicker":"The makeup","titre":"Instructions, history, documents, tools: everything counts","texte":"System instructions, every message exchanged, attached documents and images, tool results and their definitions all take up the window. The model's reply and its reasoning are added too.","source":{"label":"Anthropic · Context windows"}},
+    {"kicker":"Rule of thumb","titre":"tokens: the window of current Claude models","texte":"A token is a piece of a word. Recent Claude models read up to a million tokens per request, five times the 200,000 of Claude Sonnet 4.5. Room is rarely the problem; reading quality is.","source":{"label":"Anthropic · Context windows"}},
+    {"kicker":"The buildup","titre":"Every turn sends the whole history back to the model","texte":"With each message, the model rereads the entire previous conversation plus your new request, and its reply is added for the next turn. A long discussion fills the window, and each turn costs more.","source":{"label":"Anthropic · Context windows"}},
+    {"kicker":"The pitfall","titre":"fewer right answers when the info is in the middle","texte":"Researchers moved the right information around in a long context. Models find it better at the start or the end. In the middle, GPT-3.5 sometimes answered worse than with no document at all.","chiffre":"> 20%","source":{"label":"Liu et al. · Lost in the Middle (2023)"}},
+    {"kicker":"The limit","titre":"models tested, all less reliable as the input grows","texte":"Chroma measured this \"context rot\" on GPT-4.1, Claude 4, Gemini 2.5 and Qwen3. All answer markedly better with a focused excerpt of about 300 tokens than with a full 113,000-token history.","source":{"label":"Chroma · Context Rot (2025)"}},
+    {"kicker":"In practice","titre":"A sorted context beats a stuffed one","texte":"Anthropic advises treating context as a finite resource: give only what's useful, summarize long exchanges, clear out old tool results.","source":{"label":"Anthropic · Effective context engineering"}}
+  ],
+  aRetenir: {"titre":"Three reflexes","points":["<b>Give the useful context.</b> The AI only knows what's in its window: attach the documents and rules it needs.","<b>Put the essentials at the start or the end.</b> An instruction buried in the middle of a long text risks being overlooked.","<b>Start a fresh conversation.</b> When the exchange gets long, summarize it and restart rather than piling on."]}
+};
+</script>
+<script src="../engine/i18n.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="../engine/capsule.js"></script>
 </body>

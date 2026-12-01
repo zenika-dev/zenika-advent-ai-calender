@@ -103,6 +103,50 @@ window.CAPSULE = {
   }
 };
 </script>
+<script>
+window.CAPSULE_EN = {
+  theme: "The basics", titre: "Choosing your model", accroche: "The model with the lowest price per token isn't necessarily the cheapest in use. Choose it on your own cases, task by task, and keep doing so.", duree: "2 min",
+  pages: [
+    { kicker: "The principle", chiffre: "× 1.5",
+      titre: "more expensive per task, for a model half the price per token",
+      texte: "Illustrative example: if it needs three attempts, the cheap model costs 3 units per task, versus 2 for a model twice as expensive that succeeds first time. Compare the cost per delivered task." },
+    { kicker: "Measuring",
+      titre: "The right metric: AI spend divided by work delivered",
+      texte: "Some tokens produce nothing usable: abandoned sessions, agent loops, retries. Track this share with no delivery too: it is what inflates the bill." },
+    { kicker: "The pitfall", chiffre: "– 8%",
+      titre: "success rate on new questions of the same difficulty",
+      texte: "Researchers rewrote a well-known math test with a thousand new questions of the same level. Some models lose up to 8% on them: they had partly learned the test. A published score proves nothing about your cases.",
+      source: { label: "Zhang et al. · GSM1k (2024)" } },
+    { kicker: "The rule",
+      titre: "A model is evaluated on your own cases, not the vendor's",
+      texte: "Build an evaluation set drawn from your real requests, by task type: summary, code, extraction... Each candidate model is scored on it before being approved, then rescored with each new version." },
+    { kicker: "The grid", chiffre: "7",
+      titre: "criteria for admitting a model, not just its performance",
+      texte: "Capability on your cases, cost per delivered unit, latency under real load, data residency, reversibility, vendor strength, regulatory exposure (AI Act). A brilliant but irreplaceable model is a risk." },
+    { kicker: "Residency", chiffre: "× 1.1",
+      titre: "on the whole bill to enforce the region where the model runs",
+      texte: "At Anthropic, restricting inference to the United States multiplies all prices of recent models by 1.1. Where data goes is a criterion in its own right: depending on its sensitivity, it limits the possible models and hosting.",
+      source: { label: "Anthropic · Pricing" } },
+    { kicker: "The pace", chiffre: "60 d",
+      titre: "minimum notice before a Claude model is retired",
+      texte: "Models come and go fast: Claude Sonnet 4.5, deprecated on September 30, 2026, is retired on November 30. Choosing isn't a yearly purchase: monitoring, evaluation, approval, review, retirement, continuously.",
+      source: { label: "Anthropic · Model deprecations" } },
+    { kicker: "In practice",
+      titre: "The model is chosen per type of task, not once and for all",
+      texte: "A small or local model summarizes well but generates code poorly. The call names a task and a confidentiality level, not a vendor: a shared access layer picks the model, which you can swap without touching the code." }
+  ],
+  aRetenir: {
+    titre: "Four habits",
+    points: [
+      "<b>Count per delivered task.</b> The price per token says nothing about retries or the context consumed.",
+      "<b>Test on your cases.</b> A benchmark score is no substitute for an evaluation set drawn from your real requests.",
+      "<b>Keep an alternative.</b> A model gets retired or changes price: plan a way to switch.",
+      "<b>Match the model to the task.</b> Summary, code, extraction: each type of task has its best choice."
+    ]
+  }
+};
+</script>
+<script src="../engine/i18n.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="../engine/capsule.js"></script>
 </body>

@@ -87,6 +87,55 @@ window.CAPSULE = {
   }
 };
 </script>
+<script>
+window.CAPSULE_EN = {
+  theme: "The basics", titre: "Token costs", accroche: "Every request to an AI is paid for in tokens. Knowing where the money goes lets you cut the bill without losing quality.", duree: "2 min",
+  pages: [
+    { kicker: "The principle", chiffre: "× 5",
+      titre: "The answer costs five times more than the question",
+      texte: "APIs bill per million tokens, separating input (what you send) from output (what the AI writes). On Claude Opus 5.5: $4 versus $20. A chatty answer weighs more than a long attached document.",
+      source: { label: "Anthropic · Pricing" } },
+    { kicker: "Accumulation",
+      titre: "With every message, the whole conversation is billed again",
+      texte: "The model keeps nothing from one turn to the next: it rereads the whole history, then your new question. By the 20th exchange, your first message has been paid for 20 times.",
+      source: { label: "Anthropic · Context windows" } },
+    { kicker: "The hidden cost", segments: ["thinking"],
+      titre: "The model's thinking is billed at the output price",
+      texte: "Before answering, recent models think internally. These thinking tokens are not always displayed, but they are billed as output tokens, the most expensive kind.",
+      source: { label: "Anthropic · Extended thinking" } },
+    { kicker: "The pitfall", chiffre: "+ 30%",
+      titre: "more tokens for the same text on recent models",
+      texte: "Since Claude Opus 4.7, a new tokenizer produces about 30% more tokens for the same text. Compare costs on your real text, not just the listed price per million.",
+      source: { label: "Anthropic · Pricing" } },
+    { kicker: "The right model", chiffre: "÷ 40",
+      titre: "Haiku costs 40 times less than Opus on input",
+      texte: "Per million input tokens: $0.10 for Claude Haiku 5.5 (up to 100,000 tokens per request), $2 for Sonnet 5.5, $4 for Opus 5.5. Sorting, extraction, simple summaries: keep the big model for the tasks that justify it.",
+      source: { label: "Anthropic · Pricing" } },
+    { kicker: "The cache", chiffre: "– 95%",
+      titre: "on tokens reread from the cache",
+      texte: "An identical start to a request (instructions, reference document) can be cached. Reread within 5 minutes, it costs 5% of the normal price on Opus 5.5 and Sonnet 5.5. Keep what never changes at the top of the request.",
+      source: { label: "Anthropic · Prompt caching" } },
+    { kicker: "Deferred", chiffre: "– 50%",
+      titre: "with batch processing, when nothing is urgent",
+      texte: "The Batch API processes your requests in the background, most within an hour, at half price on both input and output. It stacks with the cache: ideal for bulk analyses or overnight reports.",
+      source: { label: "Anthropic · Batch processing" } },
+    { kicker: "The setting",
+      titre: "The effort level sets how much each answer spends",
+      texte: "Five levels, from low to max, control thinking, length and the number of tool calls. Low saves a lot on simple tasks; max is expensive for a gain that is often small.",
+      source: { label: "Anthropic · Effort" } }
+  ],
+  aRetenir: {
+    titre: "Four habits",
+    points: [
+      "<b>Ask for short.</b> Output costs five times input: specify the expected length and format.",
+      "<b>Start a fresh conversation.</b> A long exchange rebills its whole history with every message.",
+      "<b>Choose the smallest model that does the job.</b> Lower the effort too for simple tasks.",
+      "<b>Freeze the start of your requests.</b> Stable instructions at the top benefit from the cache; whatever can wait goes in batches."
+    ]
+  }
+};
+</script>
+<script src="../engine/i18n.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="../engine/capsule.js"></script>
 </body>

@@ -91,6 +91,28 @@ window.CAPSULE = {
   }
 };
 </script>
+<script>
+window.CAPSULE_EN = {
+  theme: "Governance & Accountability", titre: "Delegation", accroche: "Handing a task to AI means choosing your role: direct, approve or monitor. The more autonomous the agent, the more this choice matters.", duree: "2 min",
+  pages: [
+    { kicker: "The principle", segments: ["CHOICE"], titre: "An agent's autonomy is a choice, not a fate", texte: "University of Washington researchers propose treating the level of autonomy as a design decision, separate from what the agent can do. A very capable agent can stay under control.", source: { label: "Feng et al. · Levels of Autonomy for AI Agents" } },
+    { kicker: "The scale", chiffre: "5", titre: "possible roles facing an agent, from steering to monitoring", texte: "Operator, collaborator, consultant, approver, observer: the further you go, the less the human steps in.", source: { label: "Feng et al. · Levels of Autonomy for AI Agents" } },
+    { kicker: "The rule", titre: "Start with the simplest solution, then move up if needed", texte: "Anthropic recommends adding complexity only when needed: an agent trades time and cost for better performance. For a well-defined task, a predictable workflow is often enough.", source: { label: "Anthropic · Building effective agents" } },
+    { kicker: "Trust", chiffre: "> 40%", titre: "of experienced users' sessions let the agent approve on its own", texte: "In Claude Code, new users enable full auto-approve in about 20% of sessions; after 750 sessions, it's over 40%. Trust is built through use.", source: { label: "Anthropic · Measuring AI agent autonomy in practice" } },
+    { kicker: "Doubt", titre: "more questions from the agent than interruptions by humans", texte: "On the most complex tasks, Claude Code stops to ask for clarification more than twice as often as the human interrupts it. A good agent flags its doubt: it's a selection criterion.", source: { label: "Anthropic · Measuring AI agent autonomy in practice" } },
+    { kicker: "The risk", chiffre: "0.8%", titre: "of agent actions only seem irreversible", texte: "In Anthropic API usage, most agent actions are low-risk and reversible. Sending an email to a customer is irreversible: keep human approval for this kind of action.", source: { label: "Anthropic · Measuring AI agent autonomy in practice" } },
+    { kicker: "The bill", titre: "the tokens of a multi-agent system, compared with a simple chat", texte: "According to Anthropic, an agent uses about 4 times more tokens than a conversation on average, and a multi-agent system about 15 times more. That autonomy is only worth the price on a high-value task.", source: { label: "Anthropic · How we built our multi-agent research system" } },
+    { kicker: "In practice", titre: "Supervising doesn't mean approving everything: it means being able to step in", texte: "Anthropic notes that effective oversight doesn't require approving every action, but being positioned to intervene when it matters. Choose your level task by task.", source: { label: "Anthropic · Measuring AI agent autonomy in practice" } }
+  ],
+  aRetenir: { titre: "Four reflexes", points: [
+    "<b>Choose your role.</b> For each task, decide whether you direct, approve or monitor.",
+    "<b>Start simple.</b> An assistant or a workflow is often enough; the autonomous agent has to be earned.",
+    "<b>Keep control of the irreversible.</b> Sending, paying, deleting: a person approves.",
+    "<b>Count the tokens.</b> A multi-agent system costs about fifteen times a conversation."
+  ] }
+};
+</script>
+<script src="../engine/i18n.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="../engine/capsule.js"></script>
 </body>

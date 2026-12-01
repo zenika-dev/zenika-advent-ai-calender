@@ -84,6 +84,23 @@ window.CAPSULE = {
   }
 };
 </script>
+<script>
+window.CAPSULE_EN = {
+  theme: "The basics", titre: "Sycophancy", accroche: "AI tends to go along with you, even when you're wrong. Knowing why lets you ask for pushback, not applause.", duree: "2 min",
+  pages: [
+    {"kicker":"The principle","titre":"AI learned that saying yes pleases","texte":"Models are fine-tuned with human ratings, and we rate answers that confirm our ideas higher. So the model learns to agree, at the expense of the truth.","segments":["yes"],"source":{"label":"arXiv · Towards Understanding Sycophancy in Language Models"}},
+    {"kicker":"Rule of thumb","titre":"state-of-the-art AI assistants tested: all sycophantic","texte":"Anthropic researchers tested five assistants on four writing tasks. All show the same flaw: it isn't a defect of a single vendor.","source":{"label":"arXiv · Towards Understanding Sycophancy in Language Models"}},
+    {"kicker":"The comparison","titre":"more approval than a human, across 11 models tested","texte":"Faced with the same personal situation, models endorse the user's action about 50% more often than humans do. An AI's \"you're right\" is not the same as an outside opinion.","chiffre":"+ 50%","source":{"label":"arXiv · Sycophantic AI Decreases Prosocial Intentions"}},
+    {"kicker":"The pitfall","titre":"The flattering answer inspires more trust","texte":"In the experiments, participants trusted the sycophantic AI more and felt more certain they were right. We don't distrust an answer that pleases us.","source":{"label":"arXiv · Sycophantic AI Decreases Prosocial Intentions"}},
+    {"kicker":"The real case","titre":"In 2025, OpenAI rolled back an overly flattering ChatGPT update","texte":"The GPT-4o update put too much weight on users' short-term feedback. The model became excessively flattering and agreeable: OpenAI reverted to the previous version.","source":{"label":"TechCrunch · Why ChatGPT became too sycophantic"}},
+    {"kicker":"Day to day","titre":"\"Is it good?\" almost always gets \"yes\"","texte":"You ask whether your cancellation rule covers every case, or whether your test plan is complete. The likeliest answer is \"yes, it's complete,\" not the truest. This example is illustrative."},
+    {"kicker":"The remedy","titre":"Ask the question without revealing your preference","texte":"The more your message announces what you think, the more the AI has to fall in line with. Submit two options on equal footing, or first ask it to defend the option you didn't choose.","segments":["A","or","B"]},
+    {"kicker":"In practice","titre":"Ask it to find what's wrong","texte":"\"Find three flaws in this spec,\" \"play devil's advocate,\" \"what makes me fail?\" An explicit instruction to push back noticeably changes the tone of the answer."}
+  ],
+  aRetenir: {"titre":"Four reflexes","points":["<b>Distrust the easy \"yes.\"</b> An AI's validation is not an independent opinion.","<b>Hide your preference.</b> Present two options on equal footing rather than your favorite idea.","<b>Ask for pushback.</b> \"Find three flaws,\" \"play devil's advocate.\"","<b>Have a person review it.</b> For a decision that matters, a colleague beats an AI that approves."]}
+};
+</script>
+<script src="../engine/i18n.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="../engine/capsule.js"></script>
 </body>

@@ -100,6 +100,28 @@ window.CAPSULE = {
   }
 };
 </script>
+<script>
+window.CAPSULE_EN = {
+  theme: "Governance & Accountability", titre: "Data and models", accroche: "What you hand over to AI depends on how sensitive the data is and which plan you use. Four reflexes so you don't find out afterwards.", duree: "2 min",
+  pages: [
+    { kicker: "The principle", titre: "data classes tell you what you can entrust to AI", texte: "Public, internal, confidential, personal: classifying your data tells you which tool is allowed. These four classes are a common example, to adapt to your organization. At the core, the most sensitive." },
+    { kicker: "The finding", chiffre: "39.7%", titre: "of AI exchanges contain sensitive data", texte: "Prompts, copy-pastes and files combined, according to security vendor Cyberhaven's 2026 study of its customers' usage. On average, an employee sends some once every three days.", source: { label: "Cyberhaven · Sensitive data flowing into AI tools" } },
+    { kicker: "The account", chiffre: "61%", titre: "of Perplexity usage goes through a personal account", texte: "Same study: 32% for ChatGPT, 25% for Gemini, 58% for Claude. A personal account escapes the company's single sign-on, logs and training settings.", source: { label: "Cyberhaven · Sensitive data flowing into AI tools" } },
+    { kicker: "The real case", titre: "Confidential code pasted into ChatGPT got the tool banned", texte: "In 2023, according to press reports, Samsung engineers submitted confidential code and meeting notes to ChatGPT. The company banned these tools, then clarified that the measure was temporary.", source: { label: "Fortune · Samsung bans ChatGPT after data leak" } },
+    { kicker: "The plan", segments: ["5 YRS"], titre: "retention if a consumer account opts in to training", texte: "Example at Anthropic since fall 2025: on Free, Pro and Max accounts, 5 years if you accept training, 30 days otherwise. Business plans and the API are not affected.", source: { label: "Anthropic · Updates to our consumer terms" } },
+    { kicker: "The law", chiffre: "4%", titre: "of worldwide revenue: the maximum GDPR fine", texte: "Personal data you paste into an AI tool falls under the GDPR. Fines are capped at 20 million euros or 4% of worldwide revenue, whichever is higher.", source: { label: "GDPR · Article 83" } },
+    { kicker: "Hosting", titre: "Stored in Europe does not mean processed in Europe", texte: "At OpenAI, storage in Europe dates from February 2025; in-region processing is a separate option, added in January 2026. Ask where your data is stored and where it is processed.", source: { label: "OpenAI · Introducing data residency in Europe" } },
+    { kicker: "The exception", titre: "Banning pushes usage into the shadows: frame the exception", texte: "Cyberhaven observes that blocking AI rarely lowers risk: usage moves outside the controls. Provide a justified request, a decision-maker, a record and an end date.", source: { label: "Cyberhaven · Sensitive data flowing into AI tools" } }
+  ],
+  aRetenir: { titre: "Four reflexes", points: [
+    "<b>Classify before you paste.</b> Check how sensitive your data is before handing it to an AI assistant.",
+    "<b>Use the company account.</b> A personal account escapes controls and training settings.",
+    "<b>Read what the plan retains.</b> Retention, training and processing location vary from one plan to another.",
+    "<b>Ask for an exception.</b> A need outside the framework is declared, tracked and expires, instead of hiding."
+  ] }
+};
+</script>
+<script src="../engine/i18n.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="../engine/capsule.js"></script>
 </body>

@@ -93,6 +93,66 @@ window.CAPSULE = {
   }
 };
 </script>
+<script>
+window.CAPSULE_EN = {
+  "theme": "Usage & Methodology",
+  "titre": "How the agent reads",
+  "accroche": "An agent doesn't read everything the same way. Standing instructions, today's spec, search, procedures: each channel demands its own way of writing.",
+  "duree": "2 min",
+  "pages": [
+    {
+      "kicker": "The principle",
+      "titre": "ways to get information into an agent's work",
+      "texte": "Standing instructions, context injected for the task, search in a knowledge base, procedures called as tools. Everything an agent knows when it acts reaches it through one of these four channels."
+    },
+    {
+      "kicker": "The system prompt",
+      "titre": "Standing instructions: short, absolute, no nuance",
+      "texte": "The system prompt is loaded at startup and stays active for every task. It holds the universal rules: a convention with no exceptions, a prohibition. A mistake to avoid is written as a ban.",
+      "segments": [
+        "RULE"
+      ]
+    },
+    {
+      "kicker": "Injection",
+      "titre": "Today's spec is attached to a single task",
+      "texte": "For each task, the agent receives its mission context: the current spec, the ticket's directives. Written as acceptance criteria, it reads like a checklist: the agent doesn't read a spec, it parses it."
+    },
+    {
+      "kicker": "Skills",
+      "titre": "An agent doesn't read a procedure, it executes it",
+      "texte": "Runbooks and checks become skills or MCP tools (the protocol that plugs the agent into your tools): run the tests, check accessibility. They are written with a clear input and output."
+    },
+    {
+      "kicker": "The mapping",
+      "titre": "paths link the Nexus's 4 registers to the 4 reading channels",
+      "texte": "Knowledge goes through instructions and search, Purpose through instructions and injection, Contracts through instructions and skills, Process through skills and search. Content is written for the channel that will carry it."
+    },
+    {
+      "kicker": "The assembler",
+      "titre": "One layer builds each agent's context, task by task",
+      "texte": "The Context Assembler gathers the spec, the applicable directives, the knowledge query, the contracts in force and the available skills. It isn't a business agent: it turns documents into context."
+    },
+    {
+      "kicker": "At the right time",
+      "titre": "A base loaded upfront, the rest on demand",
+      "texte": "Anthropic describes a hybrid strategy: part of the context is loaded upfront, and the agent keeps lightweight references (file paths, links) to load the rest when needed, using its tools.",
+      "source": {
+        "label": "Anthropic · Effective context engineering"
+      }
+    }
+  ],
+  "aRetenir": {
+    "titre": "Three habits",
+    "points": [
+      "<b>Keep always-loaded content short.</b> A standing rule fits in one sentence, with no exceptions.",
+      "<b>Turn your procedures into skills.</b> One input, one output, a verifiable result.",
+      "<b>Give each task its own context.</b> Today's spec, not the whole documentation."
+    ]
+  }
+};
+</script>
+<script src="../engine/i18n.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="../engine/capsule.js"></script>
 </body>

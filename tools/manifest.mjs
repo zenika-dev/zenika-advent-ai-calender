@@ -14,12 +14,19 @@ const entries = [];
 
 for (const fichier of readdirSync(dir).filter(f => f.endsWith(".html")).sort()) {
   const html = readFileSync(join(dir, fichier), "utf8");
-  const script = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]).find(s => s.includes("window.CAPSULE"));
+  const blocs = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]).filter(s => s.includes("window.CAPSULE"));
+  const script = blocs.find(s => s.includes("window.CAPSULE ="));
   if (!script) { problems.push(`${fichier} : aucun bloc window.CAPSULE`); continue; }
   const sandbox = { window: {} };
-  try { vm.runInNewContext(script, sandbox, { timeout: 1000 }); }
+  try { for (const b of blocs) vm.runInNewContext(b, sandbox, { timeout: 1000 }); }
   catch (e) { problems.push(`${fichier} : erreur de syntaxe dans window.CAPSULE (${e.message})`); continue; }
-  const c = sandbox.window.CAPSULE;
+  const c = sandbox.window.CAPSULE, en = sandbox.window.CAPSULE_EN;
+  if (!en) problems.push(`${fichier} : traduction anglaise (window.CAPSULE_EN) manquante`);
+  else {
+    if ((en.pages || []).length !== (c.pages || []).length) problems.push(`${fichier} : CAPSULE_EN.pages (${(en.pages || []).length}) ≠ CAPSULE.pages (${(c.pages || []).length})`);
+    if ((en.aRetenir?.points || []).length !== (c.aRetenir?.points || []).length) problems.push(`${fichier} : CAPSULE_EN.aRetenir.points ≠ CAPSULE.aRetenir.points`);
+    for (const k of ["theme", "titre", "accroche"]) if (!en[k]) problems.push(`${fichier} : CAPSULE_EN.${k} manquant`);
+  }
   for (const k of ["numero", "theme", "titre", "accroche", "pages", "aRetenir"]) if (c[k] == null) problems.push(`${fichier} : champ "${k}" manquant`);
   const pages = c.pages || [];
   if (pages.length < 4 || pages.length > 20) problems.push(`${fichier} : ${pages.length} pages (repère : 4 à 20), à justifier`);
@@ -33,7 +40,8 @@ for (const fichier of readdirSync(dir).filter(f => f.endsWith(".html")).sort()) 
     numero: c.numero, theme: c.theme, titre: c.titre, accroche: c.accroche, duree: c.duree || "2 min",
     pages: pages.length,
     formes: pages.map(p => p.forme?.type),
-    sources: pages.filter(p => p.source).length
+    sources: pages.filter(p => p.source).length,
+    en: en ? { theme: en.theme, titre: en.titre, accroche: en.accroche, duree: en.duree || c.duree || "2 min" } : undefined
   });
 }
 

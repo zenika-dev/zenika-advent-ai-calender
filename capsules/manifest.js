@@ -16,7 +16,13 @@ window.CAPSULES = [
       "pile",
       "barres"
     ],
-    "sources": 4
+    "sources": 4,
+    "en": {
+      "theme": "The basics",
+      "titre": "The token",
+      "accroche": "The unit AI reads, counts and bills. What you write, what it answers and what you pay are all measured in tokens.",
+      "duree": "2 min"
+    }
   },
   {
     "fichier": "capsules/02-le-prompt.html",
@@ -35,7 +41,13 @@ window.CAPSULES = [
       "libre",
       "frise"
     ],
-    "sources": 7
+    "sources": 7,
+    "en": {
+      "theme": "Usage & Methodology",
+      "titre": "The prompt",
+      "accroche": "The prompt is the instruction you give the AI. Its context, examples and order noticeably change the quality of the answer.",
+      "duree": "2 min"
+    }
   },
   {
     "fichier": "capsules/03-le-contexte.html",
@@ -54,7 +66,13 @@ window.CAPSULES = [
       "grille",
       "entonnoir"
     ],
-    "sources": 7
+    "sources": 7,
+    "en": {
+      "theme": "The basics",
+      "titre": "The context",
+      "accroche": "Everything the AI sees when it answers fits in its context window. What goes in, and what gets lost there, decides the quality of the answer.",
+      "duree": "2 min"
+    }
   },
   {
     "fichier": "capsules/04-hallucination.html",
@@ -74,7 +92,13 @@ window.CAPSULES = [
       "barres",
       "pictos"
     ],
-    "sources": 8
+    "sources": 8,
+    "en": {
+      "theme": "The basics",
+      "titre": "Hallucination",
+      "accroche": "An AI can invent a wrong answer with total confidence. Understanding why helps you spot the trap and protect yourself.",
+      "duree": "2 min"
+    }
   },
   {
     "fichier": "capsules/05-la-complaisance.html",
@@ -94,7 +118,13 @@ window.CAPSULES = [
       "texte",
       "pictos"
     ],
-    "sources": 5
+    "sources": 5,
+    "en": {
+      "theme": "The basics",
+      "titre": "Sycophancy",
+      "accroche": "AI tends to go along with you, even when you're wrong. Knowing why lets you ask for pushback, not applause.",
+      "duree": "2 min"
+    }
   },
   {
     "fichier": "capsules/06-registres-nexus.html",
@@ -113,7 +143,13 @@ window.CAPSULES = [
       "libre",
       "barres"
     ],
-    "sources": 1
+    "sources": 1,
+    "en": {
+      "theme": "Usage & Methodology",
+      "titre": "The Nexus",
+      "accroche": "AI only knows what you show it. The Context Nexus is the team's shared memory: one place to keep what it knows, wants, requires and does.",
+      "duree": "2 min"
+    }
   },
   {
     "fichier": "capsules/07-le-rag.html",
@@ -132,7 +168,13 @@ window.CAPSULES = [
       "barres",
       "pile"
     ],
-    "sources": 7
+    "sources": 7,
+    "en": {
+      "theme": "The basics",
+      "titre": "RAG",
+      "accroche": "Before answering, the AI can search your documents. RAG cuts down on made-up answers, as long as the search finds the right passage.",
+      "duree": "2 min"
+    }
   },
   {
     "fichier": "capsules/08-l-agent.html",
@@ -151,7 +193,13 @@ window.CAPSULES = [
       "grille",
       "pictos"
     ],
-    "sources": 7
+    "sources": 7,
+    "en": {
+      "theme": "The basics",
+      "titre": "The agent",
+      "accroche": "An assistant answers, an agent acts. It chains actions on its own with your tools: more powerful, more costly, and in need of guardrails.",
+      "duree": "2 min"
+    }
   },
   {
     "fichier": "capsules/09-cout-des-tokens.html",
@@ -171,7 +219,13 @@ window.CAPSULES = [
       "barres",
       "frise"
     ],
-    "sources": 8
+    "sources": 8,
+    "en": {
+      "theme": "The basics",
+      "titre": "Token costs",
+      "accroche": "Every request to an AI is paid for in tokens. Knowing where the money goes lets you cut the bill without losing quality.",
+      "duree": "2 min"
+    }
   },
   {
     "fichier": "capsules/10-choisir-son-modele.html",
@@ -191,7 +245,13 @@ window.CAPSULES = [
       "frise",
       "dessin"
     ],
-    "sources": 3
+    "sources": 3,
+    "en": {
+      "theme": "The basics",
+      "titre": "Choosing your model",
+      "accroche": "The model with the lowest price per token isn't necessarily the cheapest in use. Choose it on your own cases, task by task, and keep doing so.",
+      "duree": "2 min"
+    }
   },
   {
     "fichier": "capsules/11-le-mcp.html",
@@ -211,7 +271,13 @@ window.CAPSULES = [
       "texte",
       "frise"
     ],
-    "sources": 7
+    "sources": 7,
+    "en": {
+      "theme": "The basics",
+      "titre": "MCP",
+      "accroche": "MCP is the standard plug that connects an AI to your tools and data. A connector written once works for every assistant.",
+      "duree": "2 min"
+    }
   },
   {
     "fichier": "capsules/12-spec-driven-development.html",
@@ -231,7 +297,13 @@ window.CAPSULES = [
       "texte",
       "texte"
     ],
-    "sources": 3
+    "sources": 3,
+    "en": {
+      "theme": "Usage & Methodology",
+      "titre": "Spec-Driven",
+      "accroche": "With Spec-Driven Development, the effort shifts from code to clear specifications, so the AI delivers the expected result with no unpleasant surprises.",
+      "duree": "2 min"
+    }
   },
   {
     "fichier": "capsules/13-comment-un-agent-lit.html",
@@ -250,7 +322,13 @@ window.CAPSULES = [
       "reseau",
       "libre"
     ],
-    "sources": 1
+    "sources": 1,
+    "en": {
+      "theme": "Usage & Methodology",
+      "titre": "How the agent reads",
+      "accroche": "An agent doesn't read everything the same way. Standing instructions, today's spec, search, procedures: each channel demands its own way of writing.",
+      "duree": "2 min"
+    }
   },
   {
     "fichier": "capsules/14-evaluer-une-ia.html",
@@ -270,7 +348,13 @@ window.CAPSULES = [
       "grille",
       "reseau"
     ],
-    "sources": 8
+    "sources": 8,
+    "en": {
+      "theme": "Usage & Methodology",
+      "titre": "Evaluating an AI",
+      "accroche": "\"Looks good\" isn't enough. A test set, a measurable criterion and a calibrated judge tell you whether the AI really does its job well.",
+      "duree": "2 min"
+    }
   },
   {
     "fichier": "capsules/15-secrets-et-prompts.html",
@@ -290,7 +374,13 @@ window.CAPSULES = [
       "texte",
       "barres"
     ],
-    "sources": 7
+    "sources": 7,
+    "en": {
+      "theme": "Usage & Methodology",
+      "titre": "Secrets and prompts",
+      "accroche": "An API key pasted into a prompt, a .env read by the agent: a secret leaves your machine silently. Where it leaks, and how to stop it.",
+      "duree": "2 min"
+    }
   },
   {
     "fichier": "capsules/16-relire-ce-que-l-ia-produit.html",
@@ -311,7 +401,13 @@ window.CAPSULES = [
       "frise",
       "pictos"
     ],
-    "sources": 4
+    "sources": 4,
+    "en": {
+      "theme": "Usage & Methodology",
+      "titre": "Reviewing the AI",
+      "accroche": "What the AI produces looks right, that's its talent. Code, spec or report: here's what to check before saying \"OK\".",
+      "duree": "2 min"
+    }
   },
   {
     "fichier": "capsules/17-biais-d-approbation.html",
@@ -331,7 +427,13 @@ window.CAPSULES = [
       "grille",
       "dessin"
     ],
-    "sources": 1
+    "sources": 1,
+    "en": {
+      "theme": "Governance & Accountability",
+      "titre": "Approval bias",
+      "accroche": "When the AI is almost always right, we end up approving without reading. Human review quietly becomes a mere rubber stamp.",
+      "duree": "2 min"
+    }
   },
   {
     "fichier": "capsules/18-cycle-de-vie-des-actifs-ia.html",
@@ -351,7 +453,13 @@ window.CAPSULES = [
       "texte",
       "dessin"
     ],
-    "sources": 0
+    "sources": 0,
+    "en": {
+      "theme": "Usage & Methodology",
+      "titre": "A skill's life",
+      "accroche": "Prompts, skills, agents: once shared, they become assets. Like code, they are born, serve, age and are retired.",
+      "duree": "2 min"
+    }
   },
   {
     "fichier": "capsules/19-donnees-et-modeles.html",
@@ -371,7 +479,13 @@ window.CAPSULES = [
       "libre",
       "frise"
     ],
-    "sources": 7
+    "sources": 7,
+    "en": {
+      "theme": "Governance & Accountability",
+      "titre": "Data and models",
+      "accroche": "What you hand over to AI depends on how sensitive the data is and which plan you use. Four reflexes so you don't find out afterwards.",
+      "duree": "2 min"
+    }
   },
   {
     "fichier": "capsules/20-niveaux-de-delegation.html",
@@ -391,7 +505,13 @@ window.CAPSULES = [
       "barres",
       "pictos"
     ],
-    "sources": 8
+    "sources": 8,
+    "en": {
+      "theme": "Governance & Accountability",
+      "titre": "Delegation",
+      "accroche": "Handing a task to AI means choosing your role: direct, approve or monitor. The more autonomous the agent, the more this choice matters.",
+      "duree": "2 min"
+    }
   },
   {
     "fichier": "capsules/21-reversibilite.html",
@@ -411,7 +531,13 @@ window.CAPSULES = [
       "reseau",
       "pictos"
     ],
-    "sources": 6
+    "sources": 6,
+    "en": {
+      "theme": "Governance & Accountability",
+      "titre": "Reversibility",
+      "accroche": "An AI model can be withdrawn, made pricier or changed without asking you. Being reversible means being able to switch to a tested alternative.",
+      "duree": "2 min"
+    }
   },
   {
     "fichier": "capsules/22-invariants-humains.html",
@@ -431,7 +557,13 @@ window.CAPSULES = [
       "barres",
       "dessin"
     ],
-    "sources": 6
+    "sources": 6,
+    "en": {
+      "theme": "Governance & Accountability",
+      "titre": "The final say",
+      "accroche": "AI prepares, proposes and executes. But the law and the courts both demand a human behind the decision.",
+      "duree": "2 min"
+    }
   },
   {
     "fichier": "capsules/23-injection-de-prompt.html",
@@ -451,7 +583,13 @@ window.CAPSULES = [
       "reseau",
       "pictos"
     ],
-    "sources": 8
+    "sources": 8,
+    "en": {
+      "theme": "Governance & Accountability",
+      "titre": "Prompt injection",
+      "accroche": "An email, a web page or a ticket that AI reads can contain hidden orders. Knowing why lets you limit the damage.",
+      "duree": "2 min"
+    }
   },
   {
     "fichier": "capsules/24-bilan.html",
@@ -475,6 +613,12 @@ window.CAPSULES = [
       "reseau",
       "texte"
     ],
-    "sources": 0
+    "sources": 0,
+    "en": {
+      "theme": "Wrap-up",
+      "titre": "The wrap-up",
+      "accroche": "Twenty-three capsules, one common thread: AI proposes, you decide. Here is what you take away, in twelve pages.",
+      "duree": "3 min"
+    }
   }
 ];

@@ -87,6 +87,97 @@ window.CAPSULE = {
   }
 };
 </script>
+<script>
+window.CAPSULE_EN = {
+  "theme": "Usage & Methodology",
+  "titre": "Evaluating an AI",
+  "accroche": "\"Looks good\" isn't enough. A test set, a measurable criterion and a calibrated judge tell you whether the AI really does its job well.",
+  "duree": "2 min",
+  "pages": [
+    {
+      "kicker": "The pitfall",
+      "titre": "\"It seems to work\" is not an evaluation",
+      "texte": "Reading two or three answers and thinking \"that's good\" proves nothing. OpenAI lists \"judging by feel\" and \"evaluating only after shipping\" among the classic mistakes. Without measurement, you can't tell whether your latest change improved the result or degraded it.",
+      "segments": [
+        "BY",
+        "FEEL"
+      ],
+      "source": {
+        "label": "OpenAI · Evaluation best practices"
+      }
+    },
+    {
+      "kicker": "The method",
+      "titre": "steps to evaluate, starting with the test cases",
+      "texte": "Anthropic advises preparing test cases first, edge cases included, even before writing the prompt. Then you write the prompt, try it, fix it, and check it on a held-out test set before shipping. Each success criterion must be precise and measurable.",
+      "source": {
+        "label": "Anthropic · Define success criteria and build evaluations"
+      }
+    },
+    {
+      "kicker": "Your data",
+      "titre": "The test set must look like what your users send",
+      "texte": "A test set too far from real usage gives a flattering but misleading score. Mix common questions, edge cases and trick cases. Draw on your usage logs to enrich it over time, with real questions and real errors.",
+      "source": {
+        "label": "OpenAI · Evaluation best practices"
+      }
+    },
+    {
+      "kicker": "The judges",
+      "titre": "Three ways to grade: a program, a person, an AI",
+      "texte": "A program checks automatically (an exact answer, a format): it's fast and reliable, but has no nuance. A person judges finely, but it's slow and costly. An AI can grade complex cases at scale, provided you first check that it grades the way a human would.",
+      "source": {
+        "label": "Anthropic · Define success criteria and build evaluations"
+      }
+    },
+    {
+      "kicker": "The AI judge",
+      "titre": "agreement between an AI judge and humans, as between two humans",
+      "texte": "In 2023, researchers asked GPT-4 to compare answers, then compared its choices with those of people. Agreement exceeds 80%, as high as between two people. Having an AI grade becomes credible, but it has known flaws (see next page).",
+      "chiffre": "> 80%",
+      "source": {
+        "label": "Zheng et al. · Judging LLM-as-a-Judge (2023)"
+      }
+    },
+    {
+      "kicker": "The biases",
+      "titre": "of verdicts identical when the order of the answers is swapped",
+      "texte": "A good judge should give the same verdict whether answer A comes first or second. In the study, GPT-4 stays consistent in only 65% of cases: it is influenced by position. AI judges also prefer long texts and their own writing. Grade in both orders and keep only the stable verdicts.",
+      "chiffre": "65%",
+      "source": {
+        "label": "Zheng et al. · Judging LLM-as-a-Judge (2023)"
+      }
+    },
+    {
+      "kicker": "The regression",
+      "titre": "success in June 2023, versus 84% in March, for the same GPT-4",
+      "texte": "Researchers asked GPT-4 the same question in March, then in June 2023: \"is this number prime?\" Success fell from 84% to 51%, with no change in the service's name. A provider can change its model without warning: replay your test set regularly.",
+      "chiffre": "51%",
+      "source": {
+        "label": "Chen et al. · How is ChatGPT's behavior changing?"
+      }
+    },
+    {
+      "kicker": "The loop",
+      "titre": "Every change is replayed on the same test set",
+      "texte": "Evaluate early and often, and keep a record of every result to compare before and after. Have a person review a sample to check that the automatic judge rarely errs. A test passed with one model doesn't guarantee the same result with another: switching models, even to a newer version, means replaying the test set. As soon as the prompt, the model or a tool changes, replay before deploying.",
+      "source": {
+        "label": "OpenAI · Evaluation best practices"
+      }
+    }
+  ],
+  "aRetenir": {
+    "titre": "Four habits",
+    "points": [
+      "<b>Measure before shipping.</b> Set a numeric criterion and a test set before the first prompt.",
+      "<b>Start from your real cases.</b> Your own exchanges and their edge cases beat a generic benchmark.",
+      "<b>Calibrate your judge.</b> Have a person review a sample and grade in both orders.",
+      "<b>Replay on every change.</b> A test that passes on one model doesn't hold for another: new prompt, new model or provider update, replay the same test set."
+    ]
+  }
+};
+</script>
+<script src="../engine/i18n.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="../engine/capsule.js"></script>
 </body>

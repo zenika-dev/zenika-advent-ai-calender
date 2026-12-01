@@ -89,6 +89,97 @@ window.CAPSULE = {
   }
 };
 </script>
+<script>
+window.CAPSULE_EN = {
+  "theme": "Usage & Methodology",
+  "titre": "Reviewing the AI",
+  "accroche": "What the AI produces looks right, that's its talent. Code, spec or report: here's what to check before saying \"OK\".",
+  "duree": "2 min",
+  "pages": [
+    {
+      "kicker": "The principle",
+      "titre": "AI writes fast, verification is still on you",
+      "texte": "Fluent text or code that runs proves nothing. Everything the AI produces arrives with the same confidence, right or wrong: the difference is made during review.",
+      "segments": [
+        "REVIEW"
+      ]
+    },
+    {
+      "kicker": "The scale",
+      "titre": "of coding tasks produce a security flaw",
+      "texte": "Veracode put more than 100 models through 80 coding tasks: the AI introduced a flaw in 45% of cases. Code that compiles and passes the tests can still be vulnerable.",
+      "chiffre": "45%",
+      "source": {
+        "label": "Veracode · GenAI Code Security Report"
+      }
+    },
+    {
+      "kicker": "The pitfall",
+      "titre": "A newer or bigger model is not safer",
+      "texte": "Veracode finds that the security of generated code hasn't improved over time, while syntactic correctness was getting better. Don't relax your review because the tool is new.",
+      "segments": [
+        "NEW",
+        "≠",
+        "SAFE"
+      ],
+      "source": {
+        "label": "Veracode · GenAI Code Security Report"
+      }
+    },
+    {
+      "kicker": "The phantom package",
+      "titre": "of packages invented by open models, 5.2% for the others",
+      "texte": "Across 576,000 code samples, models cited dependencies that don't exist, 205,474 invented names in total. An attacker can publish a booby-trapped package under that name: check that a dependency exists before installing it.",
+      "chiffre": "21.7%",
+      "source": {
+        "label": "arXiv · Package Hallucinations by Code Generating LLMs"
+      }
+    },
+    {
+      "kicker": "The hidden cost",
+      "titre": "more time with AI, for developers who thought they were gaining",
+      "texte": "In a controlled trial, 16 experienced developers took 19% longer with AI, while estimating they had gained 20%. Reviewing and fixing takes time you don't see. Early-2025 tools.",
+      "chiffre": "+19%",
+      "source": {
+        "label": "arXiv · Impact of early-2025 AI on developer productivity"
+      }
+    },
+    {
+      "kicker": "In practice",
+      "titre": "Four questions to ask on every merge request",
+      "texte": "Does it exist? (dependencies, APIs, fields). Does the test really check anything? Is there a secret or sensitive data? What business rule did the AI assume? Read the diff with these four questions."
+    },
+    {
+      "kicker": "For non-devs",
+      "titre": "A spec or user story is reviewed rule by rule",
+      "texte": "The AI can invent a plausible rule: free cancellation up to 24h instead of 48h, Paris time instead of the hotel's local time. Check each business rule against its source. The example is illustrative.",
+      "segments": [
+        "BUSINESS"
+      ]
+    },
+    {
+      "kicker": "To help you",
+      "titre": "Ask the AI to make your review easier",
+      "texte": "One small change at a time, the list of its assumptions, the tests that prove it. What is short and explicit actually gets reviewed. A huge diff ends up approved without being read."
+    },
+    {
+      "kicker": "Accountability",
+      "titre": "Approving is signing: the agent is no excuse",
+      "texte": "In a well-run team, a named human guarantees every release: they check the evidence and can say no. Approving without reading means putting your name on what you haven't seen."
+    }
+  ],
+  "aRetenir": {
+    "titre": "Four habits",
+    "points": [
+      "<b>Check that it exists.</b> Dependencies, APIs, fields: an AI can invent them.",
+      "<b>Test what the tests prove.</b> A green test that checks nothing protects against nothing.",
+      "<b>Review the business rule at its source.</b> Spec, user story or report: check each rule against the reference document.",
+      "<b>Ask for small changes.</b> With the assumptions listed, you really review."
+    ]
+  }
+};
+</script>
+<script src="../engine/i18n.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="../engine/capsule.js"></script>
 </body>

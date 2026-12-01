@@ -98,6 +98,70 @@ window.CAPSULE = {
   }
 };
 </script>
+<script>
+window.CAPSULE_EN = {
+  "theme": "Governance & Accountability",
+  "titre": "Approval bias",
+  "accroche": "When the AI is almost always right, we end up approving without reading. Human review quietly becomes a mere rubber stamp.",
+  "duree": "2 min",
+  "pages": [
+    {
+      "kicker": "The principle",
+      "titre": "The more often the AI is right, the less we review its output",
+      "texte": "When code written by an agent is almost always approved, reviewers stop reading it. Attention (in gold) drops where we trust the AI most."
+    },
+    {
+      "kicker": "The proof",
+      "titre": "of developers helped by an AI let a flaw through",
+      "texte": "In a Stanford study (47 participants), 36% of those with an AI assistant wrote a query vulnerable to SQL injection, versus 7% without AI. Yet they more often believed their code was secure.",
+      "chiffre": "36%",
+      "source": {
+        "label": "Perry et al. · Insecure Code with AI Assistants (2023)"
+      }
+    },
+    {
+      "kicker": "The drift",
+      "titre": "Human validation drifts into rubber-stamp approval",
+      "texte": "At first, a person validates each AI output. If they approve without reading, the AI is in effect the one deciding: the level of control has changed with no decision and no measurement."
+    },
+    {
+      "kicker": "The limit",
+      "titre": "No criterion sets what a person can review with care",
+      "texte": "Human review holds up to a certain volume, not beyond. The more agents produce, the bigger the pile grows, and nobody has yet set where it stops being read."
+    },
+    {
+      "kicker": "The trace",
+      "titre": "An agent acting under your account signs in your place",
+      "texte": "Without its own identity, the agent uses the account of the person who launched it. If it approves a merge request, the log says \"approved by you\", even with no review. In an incident, there's no way to know who really decided."
+    },
+    {
+      "kicker": "The rule",
+      "titre": "When nobody reviews everything, automated checks are the safety net",
+      "texte": "If a person reviews every output, a poorly tuned automated check gets caught. If they only see a sample and the failures, a weak check lets errors through with no safety net."
+    },
+    {
+      "kicker": "The countermeasure",
+      "titre": "Check a sample, even when everything passes",
+      "texte": "Randomly review a share of approved outputs, and count the defects spotted later. If they rise, the check must be strengthened."
+    },
+    {
+      "kicker": "The work ahead",
+      "titre": "Spotting a validation that has become a mere stamp is still to be built",
+      "texte": "No tool yet flags that a person is approving without reading. Until then, question an approval rate close to 100%: it's a warning sign, not proof of quality."
+    }
+  ],
+  "aRetenir": {
+    "titre": "Four habits",
+    "points": [
+      "<b>Read before approving.</b> An approval without reading lets the AI decide for you.",
+      "<b>Distrust perfect rates.</b> An approval rate near 100% should alarm, not reassure.",
+      "<b>Check a sample.</b> Even when everything passes, review at random and count what slips through.",
+      "<b>Demand an agent identity.</b> The trace must name who really decided."
+    ]
+  }
+};
+</script>
+<script src="../engine/i18n.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="../engine/capsule.js"></script>
 </body>

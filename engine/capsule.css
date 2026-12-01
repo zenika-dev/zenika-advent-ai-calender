@@ -87,3 +87,9 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 /* Monogramme Zenika dans la barre du haut */
 .topbar .brand { display: inline-flex; align-items: center; gap: 12px; }
 .topbar .brand img { display: block; width: 22px; height: 22px; }
+
+/* Sélecteur de langue dans la barre du haut */
+.topbar .tb-right { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+.topbar .tb-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.topbar #tb-lang { margin-left: 10px; flex: none; }
+@media (max-width: 640px) { .topbar .tb-title { display: none; } }

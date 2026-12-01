@@ -29,6 +29,7 @@ body { margin: 0; font-family: var(--body); font-size: 16px; -webkit-font-smooth
   padding-block: calc(40px + env(safe-area-inset-top, 0px)) 64px;
   display: flex; flex-direction: column; gap: 48px;
 }
+#lang-slot { position: absolute; z-index: 2; top: calc(40px + env(safe-area-inset-top, 0px)); right: max(16px, env(safe-area-inset-right, 0px)); }
 .kicker { font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--accent-hi); }
 
 header.hero { display: flex; flex-direction: column; gap: 20px; padding-top: 4vh; }
@@ -186,6 +187,7 @@ header.hero h1 span { cursor: default; user-select: none; }
 <canvas id="field" aria-hidden="true"></canvas>
 <canvas id="fx" aria-hidden="true"></canvas>
 <div class="wrap">
+  <div id="lang-slot"></div>
   <header class="hero">
     <img class="logo" src="engine/img/zenika-logo.svg" alt="Zenika" width="134" height="41">
     <div class="kicker">24 portes · 1 capsule par jour · décembre</div>
@@ -195,14 +197,15 @@ header.hero h1 span { cursor: default; user-select: none; }
   </header>
   <div class="status">
     <p id="msg" aria-live="polite"></p>
-    <div class="debug" id="debug"><em>Debug</em><button type="button" id="openAll">Tout ouvrir</button><button type="button" id="closeAll">Tout refermer</button></div>
+    <div class="debug" id="debug"><em></em><button type="button" id="openAll"></button><button type="button" id="closeAll"></button></div>
   </div>
   <main class="grid" id="grid"></main>
   <footer>
-    <span>Capsules IA · Zenika</span>
+    <span id="foot"></span>
   </footer>
 </div>
 
+<script src="engine/i18n.js"></script>
 <script src="capsules/manifest.js"></script>
 <script>
 (function () {
@@ -213,6 +216,7 @@ header.hero h1 span { cursor: default; user-select: none; }
   const ms = document.currentScript && document.currentScript.previousElementSibling;   // le bloc qui porte le manifeste
   if (ms && ms.tagName === "SCRIPT" && !ms.src && ms.textContent.includes("window.CAPSULES")) ms.remove();
   try { delete window.CAPSULES; } catch (e) { window.CAPSULES = undefined; }   // pas de liste des capsules à portée de la console
+  const T = (k, v) => I18N.t(k, v);
   const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const pad = n => String(n).padStart(2, "0");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -225,15 +229,23 @@ header.hero h1 span { cursor: default; user-select: none; }
   const mParam = parseInt(new URLSearchParams(location.search).get("mois"), 10);
   const M = mParam >= 1 && mParam <= 12 ? mParam - 1 : 11;           // index du mois (11 = décembre)
   const TEST = M !== 11;
-  const NOMS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
-  const ABR = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
-  const MOIS = NOMS[M], MOIS_ABR = ABR[M];
+  const mois = () => T("index.months")[M], moisAbr = () => T("index.monthsAbbr")[M];
   const KEY = "capsules-avent-" + now.getFullYear() + (TEST ? "-test-" + (M + 1) : "");   // mémoire séparée : ne pollue pas décembre
   const isOpenable = n => DEBUG || (now.getMonth() === M && n <= now.getDate());
-  if (TEST) {
-    document.querySelector(".hero .kicker").textContent = `24 portes · 1 capsule par jour · ${MOIS} (test)`;
-    document.querySelector(".hero .lead").textContent = document.querySelector(".hero .lead").textContent.replace("décembre", MOIS);
+  const q = sel => document.querySelector(sel);
+  // Textes fixes de la page (re-appliqués à chaque changement de langue).
+  function applyStatic() {
+    document.title = T("doc.title");
+    q(".hero .kicker").textContent = T(TEST ? "index.kickerTest" : "index.kicker", { mois: mois() });
+    q(".hero .lead").textContent = T("index.lead", { mois: mois() });
+    q("header.hero h1").innerHTML = T("index.h1");
+    q("#debug em").textContent = T("index.debug");
+    q("#openAll").textContent = T("index.openAll");
+    q("#closeAll").textContent = T("index.closeAll");
+    q("#foot").textContent = T("index.footer");
   }
+  applyStatic();
+  I18N.switcher(document.getElementById("lang-slot"));
 
   // Mémoire des portes ouvertes (ignorée en debug : tout est refermé à chaque rafraîchissement).
   let opened = new Set();
@@ -250,13 +262,14 @@ header.hero h1 span { cursor: default; user-select: none; }
   // (jour atteint, ou mode ?debug) : avant, le DOM ne contient qu'un cadre vide.
   function inside(n) {
     const c = byNum.get(n);
-    if (!c) return `<div class="inside soon" inert><div class="n">${pad(n)}</div><div class="kicker">Surprise</div><p>Une prochaine capsule se cache ici.</p></div>`;
+    if (!c) return `<div class="inside soon" inert><div class="n">${pad(n)}</div><div class="kicker">${esc(T("index.surprise"))}</div><p>${esc(T("index.soon"))}</p></div>`;
+    const l = I18N.lang === "en" && c.en ? { ...c, ...c.en } : c;
     return `<a class="inside" href="${esc(c.fichier)}" tabindex="-1">
       <div class="n">${pad(n)}</div>
-      <div class="kicker">${esc(c.theme)}</div>
-      <h2>${esc(c.titre)}</h2>
-      <p>${esc(c.accroche)}</p>
-      <div class="meta"><span>${c.pages} pages · ${esc(c.duree)}</span><span class="arrow" aria-hidden="true">→</span></div>
+      <div class="kicker">${esc(l.theme)}</div>
+      <h2>${esc(l.titre)}</h2>
+      <p>${esc(l.accroche)}</p>
+      <div class="meta"><span>${esc(T("index.pages", { n: c.pages, duree: l.duree }))}</span><span class="arrow" aria-hidden="true">→</span></div>
     </a>`;
   }
 
@@ -264,7 +277,7 @@ header.hero h1 span { cursor: default; user-select: none; }
     <div class="door" data-n="${n}">
       <div class="inside pending" inert></div>
       <span class="flash"></span>
-      <button class="panel" type="button" aria-label="Porte ${n}">
+      <button class="panel" type="button" aria-label="${esc(T("index.doorN", { n }))}">
         <span class="num">${pad(n)}</span><span class="tag"></span>
       </button>
     </div>`).join("");
@@ -278,22 +291,22 @@ header.hero h1 span { cursor: default; user-select: none; }
     const panel = door.querySelector(".panel"), inner = door.querySelector(".inside");
     panel.setAttribute("aria-hidden", isOpen);
     panel.tabIndex = isOpen ? -1 : 0;
-    panel.setAttribute("aria-label", isOpen ? `Porte ${n} ouverte` : ok ? `Ouvrir la porte ${n}` : `Porte ${n} verrouillée, ouverture le ${n} ${MOIS}`);
-    panel.querySelector(".tag").textContent = isOpen ? "" : ok ? "Ouvrir" : `${n} ${MOIS_ABR}`;
+    panel.setAttribute("aria-label", isOpen ? T("index.doorOpen", { n }) : ok ? T("index.doorOpenIt", { n }) : T("index.doorLocked", { n, mois: mois() }));
+    panel.querySelector(".tag").textContent = isOpen ? "" : ok ? T("index.open") : (I18N.lang === "en" ? `${moisAbr()} ${n}` : `${n} ${moisAbr()}`);
     if (inner.tagName === "A") inner.tabIndex = isOpen ? 0 : -1;
     if (isOpen) inner.removeAttribute("aria-hidden"); else inner.setAttribute("aria-hidden", "true");
   }
   function refresh() {
     grid.querySelectorAll(".door").forEach(label);
     const dec = now.getMonth() === M;
-    const stats = [[opened.size, "portes ouvertes"], [DOORS - opened.size, "à ouvrir"], [list.length, list.length > 1 ? "capsules" : "capsule"]];
+    const stats = [[opened.size, T("index.statOpened")], [DOORS - opened.size, T("index.statToOpen")], [list.length, T(list.length > 1 ? "index.statCapsules" : "index.statCapsule")]];
     document.getElementById("stats").innerHTML = stats.map(([n, l]) => `<div class="stat"><b>${n}</b><span>${l}</span></div>`).join("");
-    if (DEBUG) msg.innerHTML = "Mode test : toutes les portes s'ouvrent, rien n'est mémorisé.";
+    if (DEBUG) msg.innerHTML = T("index.debugMsg");
     else if (!dec) {
       const first = new Date(now.getFullYear() + (now.getMonth() > M ? 1 : 0), M, 1);
       const days = Math.ceil((first - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5);
-      msg.innerHTML = `Les portes s'ouvrent à partir du <b>1er ${MOIS}</b>${days > 0 ? ` : plus que <b>${days} jour${days > 1 ? "s" : ""}</b>` : ""}.`;
-    } else msg.innerHTML = `${TEST ? "Mode test : " : ""}nous sommes le <b>${now.getDate()} ${MOIS}</b> : les portes 1 à ${Math.min(now.getDate(), DOORS)} sont ouvrables.`.replace(/^./, c => c.toUpperCase());
+      msg.innerHTML = T("index.countdown", { mois: mois(), reste: days > 0 ? T("index.countdownDays", { n: days, s: days > 1 ? "s" : "" }) : "" });
+    } else msg.innerHTML = `${TEST ? T("index.testPrefix") : ""}${T("index.today", { jour: now.getDate(), mois: mois(), max: Math.min(now.getDate(), DOORS) })}`.replace(/^./, c => c.toUpperCase());
   }
 
   // ---------- Effet d'ouverture : explosion de particules or + onde de choc ----------
@@ -335,7 +348,7 @@ header.hero h1 span { cursor: default; user-select: none; }
     if (opened.has(n)) return;
     if (!isOpenable(n)) {
       door.classList.remove("shake"); void door.offsetWidth; door.classList.add("shake");
-      msg.innerHTML = `Patience : la porte <b>${n}</b> s'ouvrira le <b>${n} ${MOIS}</b>.`;
+      msg.innerHTML = T("index.patience", { n, mois: mois() });
       return;
     }
     opened.add(n); save();
@@ -362,6 +375,16 @@ header.hero h1 span { cursor: default; user-select: none; }
     document.getElementById("closeAll").onclick = () => { opened.clear(); refresh(); };
   }
   refresh();
+  // Changement de langue à chaud : textes fixes, contenu des portes déjà ouvrables, messages.
+  I18N.onChange(() => {
+    applyStatic();
+    grid.querySelectorAll(".door").forEach(d => {
+      const ins = d.querySelector(".inside");
+      if (!ins.classList.contains("pending")) ins.outerHTML = inside(+d.dataset.n);
+      label(d);
+    });
+    refresh();
+  });
 
   // ---------- Easter egg : le Grinch ----------
   let grinchOn = false, gRunning = false, stolenTimer = 0;
@@ -388,7 +411,7 @@ header.hero h1 span { cursor: default; user-select: none; }
   }
   function steal(door, n) {
     door.classList.add("stolen");
-    msg.innerHTML = `Le Grinch a volé la porte <b>${n}</b> ! Cliquez dessus pour la récupérer.`;
+    msg.innerHTML = T("index.grinchSteal", { n });
     stolenTimer = setTimeout(() => { if (door.classList.contains("stolen")) rescue(door); }, 20000);
   }
   function rescue(door) {
@@ -397,7 +420,7 @@ header.hero h1 span { cursor: default; user-select: none; }
     const r = door.getBoundingClientRect();
     if (!reduce) { burst(r.left + r.width / 2, r.top + r.height / 2); setTimeout(() => burst(r.left + r.width * .2, r.top + r.height * .3), 250); setTimeout(() => burst(r.left + r.width * .8, r.top + r.height * .6), 450); }
     refresh();
-    msg.innerHTML = `Noël est sauvé ! La porte <b>${door.dataset.n}</b> est de retour.`;
+    msg.innerHTML = T("index.grinchRescue", { n: door.dataset.n });
   }
   function grinch() {
     if (gRunning) return;
@@ -421,7 +444,7 @@ header.hero h1 span { cursor: default; user-select: none; }
         g.clearRect(0, 0, VW, VH);
         let X = cx, Y = cy, K = k0, A = 1, form = 1;
         if (t < 1500) form = ease(t / 1500);
-        if (t > 1500 && !said) { said = true; msg.innerHTML = `<b style="color:${GREEN}">Le Grinch</b> : « Noël ? Je vais le voler. »`; }
+        if (t > 1500 && !said) { said = true; msg.innerHTML = T("index.grinchSaid", { who: `<b style="color:${GREEN}">${T("index.grinch")}</b>` }); }
         if (t > 3000 && t <= 4100) { const u = ease((t - 3000) / 1100); X = cx + (dx - cx) * u; Y = cy + (dy - cy) * u; K = k0 * (1 - .5 * u); }
         if (t > 4100) { X = dx; Y = dy; K = k0 * .5; if (!stolen) { stolen = true; steal(door, n); } A = Math.max(0, 1 - (t - 4100) / 1000); }
         for (const p of pts) {
@@ -442,7 +465,7 @@ header.hero h1 span { cursor: default; user-select: none; }
   let ki = 0;
   addEventListener("keydown", e => { ki = e.key === KONAMI[ki] ? ki + 1 : (e.key === KONAMI[0] ? 1 : 0); if (ki === KONAMI.length) { ki = 0; grinch(); } });
   let clicks = [];
-  document.querySelector("header.hero h1 span").addEventListener("click", () => { const now = Date.now(); clicks = clicks.filter(t => now - t < 900).concat(now); if (clicks.length >= 3) { clicks = []; grinch(); } });
+  document.querySelector("header.hero h1").addEventListener("click", e => { if (!e.target.closest("span")) return; const now = Date.now(); clicks = clicks.filter(t => now - t < 900).concat(now); if (clicks.length >= 3) { clicks = []; grinch(); } });
 
   // ---------- Champ de particules en fond ----------
   const cv = document.getElementById("field"), ctx = cv.getContext("2d");

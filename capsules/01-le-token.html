@@ -70,6 +70,21 @@ window.CAPSULE = {
   }
 };
 </script>
+<script>
+window.CAPSULE_EN = {
+  theme: "The basics", titre: "The token", accroche: "The unit AI reads, counts and bills. What you write, what it answers and what you pay are all measured in tokens.", duree: "2 min",
+  pages: [
+    {"kicker":"The principle","titre":"A model doesn't read words. It reads pieces of words.","texte":"Before any computation, text is split into tokens. A common word often fits in a single token; a long or rare word is cut into several."},
+    {"kicker":"Rule of thumb","titre":"characters per token","texte":"For typical English text, a token averages 4 characters, or about three quarters of a word.","source":{"label":"OpenAI · What are tokens and how to count them"}},
+    {"kicker":"The conversion rule","titre":"100 tokens is about 75 words","texte":"A handy rule for estimating: a 500-word page in English comes to roughly 670 tokens.","source":{"label":"OpenAI · What are tokens and how to count them"}},
+    {"kicker":"The pitfall","titre":"In French, the meter runs faster","texte":"Tokenizers learned mostly from English. The same content in French produces more tokens: it costs more and takes up more of the model's memory."},
+    {"kicker":"Working memory","titre":"tokens: the context window of current Claude models","texte":"It's everything the model can read in one request: about 750,000 words, several novels. Beyond that, it can't take it all into account.","source":{"label":"Anthropic · Context windows"}},
+    {"kicker":"The bill","titre":"A generated token costs more than a token read","texte":"APIs bill per million tokens, input and output separately. At Anthropic, output costs 5 times input. A long answer weighs more than a long question.","source":{"label":"Anthropic · Pricing"}}
+  ],
+  aRetenir: {"titre":"Three reflexes","points":["<b>Estimate quickly.</b> 1,000 English words come to about 1,300 tokens, a bit more in French.","<b>Watch the output.</b> Asking for a short answer is the most direct way to save.","<b>Sort before you paste.</b> A focused context beats a window filled to the brim."]}
+};
+</script>
+<script src="../engine/i18n.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="../engine/capsule.js"></script>
 </body>

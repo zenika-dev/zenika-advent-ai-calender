@@ -93,6 +93,28 @@ window.CAPSULE = {
   }
 };
 </script>
+<script>
+window.CAPSULE_EN = {
+  theme: "Governance & Accountability", titre: "Reversibility", accroche: "An AI model can be withdrawn, made pricier or changed without asking you. Being reversible means being able to switch to a tested alternative.", duree: "2 min",
+  pages: [
+    { kicker: "The scenario", titre: "The model you use today can disappear tomorrow", texte: "Model withdrawal, a change in price, license or regulation: the link with a provider can break. The right answer is not a speech but a tested alternative." },
+    { kicker: "The pace", chiffre: "19", titre: "Claude models retired between November 2024 and August 2026", texte: "A provider regularly retires its older models, sometimes seven at once (Claude 1 and Instant, on November 6, 2024). What you use today has an end date.", source: { label: "Anthropic · Model deprecations" } },
+    { kicker: "The notice", chiffre: "60 days", titre: "minimum notice before a Claude model is retired", texte: "Claude Sonnet 4.5: retirement announced on September 30, 2026, effective November 30, 2026. After that, the model no longer responds: the migration must be ready before the announcement, not after.", source: { label: "Anthropic · Model deprecations" } },
+    { kicker: "The comparison", chiffre: "6 months", titre: "of notice for GPT-5, versus 60 days minimum for Claude", texte: "At OpenAI, GPT-5's retirement was announced on June 11, 2026 for December 11, 2026. The notice depends on the provider and the model: keep a calendar of the ones you use.", source: { label: "OpenAI · Deprecations" } },
+    { kicker: "The price", segments: ["$15", "→", "$4"], titre: "Today, Opus 5.5 costs $4 per million input tokens, versus $15 for Opus 4.1", texte: "Opus 4.1 still lists $15 for input and $75 for output, Opus 5.5 $4 and $20. It's not the same model getting cheaper: the provider is pushing customers toward recent models. A price can change the most cost-effective alternative: compare per task, not once and for all.", source: { label: "Anthropic · Pricing" } },
+    { kicker: "The behavior", chiffre: "+30%", titre: "tokens with the new tokenizer, for the same text", texte: "From Claude 4.7 on, the same text yields about 30% more tokens, depending on content. Same prompt, different bill and context: replay your cases before changing version.", source: { label: "Anthropic · Pricing" } },
+    { kicker: "The countermeasure", chiffre: "100+", titre: "models reachable with a single call format", texte: "Open-source abstraction layers, like LiteLLM, talk to more than 100 models using OpenAI's format and provide automatic fallback. The model becomes a parameter, not a hard-coded name.", source: { label: "LiteLLM · Documentation" } },
+    { kicker: "The conditions", titre: "Four conditions together make switching possible", texte: "An entry point that doesn't name the provider; a named, already-evaluated alternative; prompts versioned on your side, outside the provider; a switch already rehearsed, not just designed." }
+  ],
+  aRetenir: { titre: "Four reflexes", points: [
+    "<b>Watch the retirement dates.</b> Keep a list of the models you use, with their announced end date.",
+    "<b>Never hard-code the model name.</b> Go through a common entry point and let configuration choose.",
+    "<b>Version your prompts yourself.</b> Stored in a Git repository, they survive a change of provider.",
+    "<b>Name the alternative.</b> For each type of task, an evaluated fallback and a switch already rehearsed."
+  ] }
+};
+</script>
+<script src="../engine/i18n.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="../engine/capsule.js"></script>
 </body>
