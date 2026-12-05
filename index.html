@@ -262,6 +262,18 @@ header.hero h1 span { cursor: default; user-select: none; }
       </button>
     </div>`).join("");
 
+  // Une seule colonne : portes dans l'ordre 1 → N. Sinon : ordre mélangé.
+  function arrange() {
+    const cols = getComputedStyle(grid).gridTemplateColumns.split(" ").length;
+    const want = cols === 1 ? [...order].sort((a, b) => a - b) : order;
+    const doors = [...grid.children];
+    if (doors.every((d, i) => +d.dataset.n === want[i])) return;
+    const by = new Map(doors.map(d => [+d.dataset.n, d]));
+    want.forEach(n => grid.appendChild(by.get(n)));
+  }
+  arrange();
+  addEventListener("resize", arrange);
+
   function label(door) {
     const n = +door.dataset.n, isOpen = opened.has(n), ok = isOpenable(n);
     if ((ok || isOpen) && door.querySelector(".inside.pending")) door.querySelector(".inside").outerHTML = inside(n);
